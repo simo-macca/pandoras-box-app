@@ -17,6 +17,9 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export type TimeBombModifier =
   'none' | 'winner_bonus' | 'loser_penalty' | 'expired_double';
 
+/** Table-wide outcome of the Time Bomb event (rulebook p. 17). */
+export type TableTimeBombMode = 'none' | 'defused' | 'exploded';
+
 export interface Player {
   id: string;
   name: string;
@@ -85,16 +88,6 @@ export interface RoundEntry {
     | Record<string, any>;
 }
 
-export type RoundLog = RoundEntry;
-
-export type RoundEndReason = 'destination' | 'deck_empty' | 'manual';
-
-export interface PlayerRoundScore {
-  pawnPosition: number;
-  hasFuckYouPenalty: boolean;
-  roundTotal: number;
-}
-
 export interface GameConfig {
   targetScore: number;
   presetName: 'short' | 'medium' | 'long' | 'custom';
@@ -110,14 +103,4 @@ export interface GameState {
   isGameOver: boolean;
   winnerId: string | null;
   isContinued?: boolean;
-}
-
-export interface PawnColorTheme {
-  name: string;
-  badgeBg: string;
-  badgeText: string;
-  borderColor: string;
-  accentBg: string;
-  glowClass: string;
-  hex: string;
 }

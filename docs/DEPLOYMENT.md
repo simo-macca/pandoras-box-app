@@ -8,9 +8,7 @@ The app builds to a fully static folder (`dist/`) — HTML, CSS, JavaScript, a s
 
 - [Building for Production](#building-for-production)
 - [Local Production Preview](#local-production-preview)
-- [Netlify (current setup)](#netlify-current-setup)
-- [GitHub Pages](#github-pages)
-- [Other Hosts](#other-hosts)
+- [Netlify](#netlify)
 - [Release Checklist](#release-checklist)
 
 ---
@@ -31,13 +29,14 @@ dist/
 ├── rules/                 # Official rulebook PDFs
 ├── sw.js, workbox-*.js    # Service worker (offline precache)
 ├── registerSW.js
-└── site.webmanifest, icons, robots.txt, og-image.*
+├── robots.txt, sitemap.xml # Generated at build time (sitemap only when the URL is known)
+└── site.webmanifest, icons, og-image.*
 ```
 
 Build-time variables (see [SETUP.md](SETUP.md#environment-variables)):
 
 - `BASE_PATH` — base path when the site is not at the domain root;
-- `VITE_SITE_URL` — absolute public URL used for social previews and the canonical link. On Netlify it is filled in automatically from Netlify's `URL` variable.
+- `VITE_SITE_URL` — absolute public URL used for social previews, the canonical link and `sitemap.xml` (plus the `Sitemap:` line in `robots.txt`). On Netlify it is filled in automatically from Netlify's `URL` variable. Without it, the build still emits `robots.txt` but skips the sitemap.
 
 ---
 
