@@ -1,11 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { HelpCircle, Info, X } from 'lucide-react';
+import { Info, X } from 'lucide-react';
 
 interface HelpTooltipProps {
   title: string;
   content: string;
   size?: 'sm' | 'md';
   align?: 'left' | 'center' | 'right';
+  /** Open above (default) or below the icon. */
+  placement?: 'top' | 'bottom';
   className?: string;
 }
 
@@ -14,10 +16,20 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
   content,
   size = 'sm',
   align = 'center',
+  placement = 'top',
   className = '',
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  // Hover shows a preview; a click pins the box open until it is closed
+  // (X, click outside or Escape), so it does not vanish when the pointer leaves.
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
+  const isOpen = isHovered || isPinned;
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const close = () => {
+    setIsPinned(false);
+    setIsHovered(false);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent | TouchEvent) => {
@@ -25,13 +37,15 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
       ) {
-        setIsOpen(false);
+        setIsPinned(false);
+        setIsHovered(false);
       }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsOpen(false);
+        setIsPinned(false);
+        setIsHovered(false);
       }
     };
 
@@ -57,16 +71,18 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
     <div
       ref={containerRef}
       className={`relative inline-flex items-center ${className}`}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          setIsOpen(!isOpen);
+          if (isPinned) close();
+          else setIsPinned(true);
         }}
         aria-label={`Info: ${title}`}
+        aria-expanded={isOpen}
         className={`rounded-full p-1 text-neutral-400 transition-colors hover:text-amber-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:hover:text-amber-400 ${
           size === 'sm' ? 'h-5 w-5' : 'h-6 w-6'
         } ${isOpen ? 'text-amber-500 dark:text-amber-400' : ''}`}
@@ -77,26 +93,27 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
       {isOpen && (
         <div
           role="tooltip"
-          className={`animate-fade-in pointer-events-auto absolute bottom-full z-50 mb-2 w-72 rounded-2xl border border-neutral-200 bg-white p-3.5 text-left text-neutral-900 shadow-2xl sm:w-80 dark:border-neutral-700/80 dark:bg-neutral-800 dark:text-white ${alignmentClasses}`}
+          className={`animate-fade-in pointer-events-auto absolute z-50 w-[min(18rem,calc(100vw-2rem))] text-sm font-normal tracking-normal normal-case ${placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'} rounded-2xl border border-neutral-200/80 bg-white p-4 text-left text-neutral-900 shadow-(--shadow-lift) sm:w-80 dark:border-white/10 dark:bg-neutral-800 dark:text-white ${alignmentClasses}`}
         >
-          <div className="mb-2 flex items-center justify-between border-b border-neutral-200 pb-1.5 dark:border-neutral-700/60">
-            <span className="flex items-center gap-1.5 text-xs font-black tracking-wider text-amber-500 uppercase dark:text-amber-400">
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span>{title}</span>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="text-sm font-bold text-neutral-900 dark:text-white">
+              {title}
             </span>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsOpen(false);
-              }}
-              className="rounded p-0.5 text-neutral-400 transition-colors hover:text-neutral-700 dark:hover:text-white"
-              aria-label="Close info"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
+            {isPinned && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  close();
+                }}
+                className="btn-icon -my-1 -mr-1 h-7 w-7 rounded-lg"
+                aria-label="Close info"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
-          <p className="text-xs leading-relaxed font-normal text-neutral-600 dark:text-neutral-300">
+          <p className="text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">
             {content}
           </p>
         </div>

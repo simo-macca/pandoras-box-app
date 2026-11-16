@@ -2,11 +2,39 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] – 2026-11-16
 
 ### Changed
 
+- **New UI design** across phones, tablets and desktops: a shared design system in `src/index.css` (tokens plus reusable classes such as `card`, `btn-*`, `segmented`, `option`, `input`, `modal-*`, `callout-*`), dark mode tinted to the brand navy, and consistent spacing, radii and typography.
+- Header with the match status and, from `lg` up, the main tabs; a bottom tab bar on phones and tablets with safe-area padding.
+- Dialogs share one `Modal` component: a bottom sheet on phones, a centred card on larger screens, with a sticky footer for the main action.
+- Scoreboard: compact match summary, player cards with colour avatar, rank and status badges, Score Round as the full-width primary action on phones.
+- Round calculator: switch rows for Round Winner and Doomsday, shared stepper buttons, special cards show their point value instead of decorative icons.
+- Icons reviewed for meaning: rule cards use a layered-cards icon, Identity Theft a swap icon; flag emoji replaced by language codes.
+- Round history: the stripe on each round takes the winner's colour; with several winners it is split into one segment per winner, and rounds without a winner stay neutral.
+- Event entries in the round history (Seppuku, Identity Theft, late joiner) use a neutral hatched stripe and neutral badges, so they can't be confused with a player's colour; the leader's card no longer has a gold frame (the crown and #1 pill mark the leader).
+- Player cards show the rank as a padded `#1`, `#2` … pill; the leader keeps a crown on the avatar.
+- Match summary on phones: the danger zone gets its own full-width row with the number of players at risk and their names.
+- Info boxes open on hover and stay open after a click (with a close button) until closed, clicked outside or Escape.
+- Long card descriptions in the dictionary are clamped to three lines with a **See more / See less** toggle.
+- Info boxes on the scoreboard open below the icon with normal (not uppercase) text; the stat label no longer clips them.
+- **See more / See less** also on the active rule card banner (Standings) and on the Rule Cards tab.
+- Footer on phones and tablets: links centred on top, the notice below, clear of the back-to-top button.
+- Supercharge 1ST / 2ND timing badges in the rules guide have proper padding.
+- Round-limit options: "Unlimited" has its own row so long translations fit.
 - New brand artwork: app icons, favicon and the social preview image (`og-image.png`) now show a hand of Frantic-coloured cards fanning out of Pandora's box, replacing the old artwork that still advertised a d20 dice roller. A maskable PWA icon (`icon-maskable-512.png`) was added for Android home screens; SVG sources live in `public/` (`icon.svg`, `favicon.svg`, `og-image.svg`).
+
+### Added
+
+- GitHub link in the header and footer to the public repository (issues and contributions welcome).
+- Floating back-to-top button.
+
+### Fixed
+
+- Rule cards can no longer be activated while the random draw is still shuffling.
+- Score Round actions, the number-card steppers and dialog footers no longer overflow on phones; the redundant Cancel button is hidden on phones (the header close button does the same).
+- Player cards, the game-over dialog and the history no longer show hard-coded English text (`DANGER`, `safety buffer`, `Limit reached!`, `Threshold`, `1st/2nd`); new keys exist in all four languages.
 
 ## [1.2.1] – 2026-11-12
 

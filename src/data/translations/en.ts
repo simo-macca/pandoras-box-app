@@ -19,6 +19,11 @@ export const en: TranslationStrings = {
     players: 'players',
     doubleSpecialActive:
       'Rule card “Double Special” is active: all special cards count double.',
+    github: 'Source code on GitHub',
+    backToTop: 'Back to top',
+    showMore: 'See more',
+    showLess: 'See less',
+    playersInDanger: '{count} in danger',
   },
   nav: {
     scoreboard: 'Standings',
@@ -98,6 +103,11 @@ export const en: TranslationStrings = {
     activeRuleCard: 'Active Rule Card',
     noActiveRuleCard: 'No rule card active',
     drawRuleCard: 'Draw Rule Card',
+    pointsLeft: '{points} pts left',
+    limitReached: 'Limit reached',
+    overLimit: 'Over the limit',
+    matchActions: 'Match actions',
+    roundsShort: 'Rounds',
   },
   scoring: {
     modalTitle: 'End-of-Round Hand Scoring',
@@ -247,6 +257,7 @@ export const en: TranslationStrings = {
     concludeMatch: 'Conclude Match',
     reviewBoard: 'Review Board',
     viewScoreboard: 'View Scoreboard',
+    limit: 'Limit',
   },
   events: {
     identityTheft: 'Identity Theft',

@@ -19,6 +19,11 @@ export const de: TranslationStrings = {
     players: 'Spieler',
     doubleSpecialActive:
       'Regelkarte «Double Special» aktiv: Alle Spezialkarten zählen doppelt.',
+    github: 'Quellcode auf GitHub',
+    backToTop: 'Nach oben',
+    showMore: 'Mehr anzeigen',
+    showLess: 'Weniger anzeigen',
+    playersInDanger: '{count} in Gefahr',
   },
   nav: {
     scoreboard: 'Spielstand',
@@ -99,6 +104,11 @@ export const de: TranslationStrings = {
     activeRuleCard: 'Aktive Regelkarte',
     noActiveRuleCard: 'Keine Regelkarte aktiv',
     drawRuleCard: 'Regelkarte ziehen',
+    pointsLeft: 'noch {points} Pkt.',
+    limitReached: 'Limit erreicht',
+    overLimit: 'Über dem Limit',
+    matchActions: 'Partie-Aktionen',
+    roundsShort: 'Runden',
   },
   scoring: {
     modalTitle: 'Handkarten-Wertung',
@@ -252,6 +262,7 @@ export const de: TranslationStrings = {
     concludeMatch: 'Spiel beenden',
     reviewBoard: 'Rangliste ansehen',
     viewScoreboard: 'Punkteübersicht',
+    limit: 'Limit',
   },
   events: {
     identityTheft: 'Identity Theft',

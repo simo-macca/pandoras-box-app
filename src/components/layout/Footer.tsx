@@ -1,7 +1,9 @@
 import React from 'react';
-import { ExternalLink, ShieldCheck } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Language } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
+import { REPOSITORY_URL } from '@/data/appInfo';
+import { GitHubIcon } from '@/components/common/GitHubIcon';
 
 interface FooterProps {
   language: Language;
@@ -16,46 +18,49 @@ export const Footer: React.FC<FooterProps> = ({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-neutral-200/80 bg-white/50 px-3 py-4 pb-20 backdrop-blur-sm transition-colors sm:px-6 md:pb-4 dark:border-neutral-800/80 dark:bg-neutral-900/50">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-xs text-neutral-500 sm:flex-row dark:text-neutral-400">
-        {/* Left: Copyright & disclaimer label */}
-        <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:gap-2 sm:text-left">
-          <span className="shrink-0 font-semibold text-neutral-600 dark:text-neutral-300">
-            © {currentYear}
-          </span>
-          <span className="hidden text-neutral-300 sm:inline dark:text-neutral-700">
-            •
-          </span>
-          <span className="max-w-full text-neutral-500 dark:text-neutral-400">
-            Unofficial, non-commercial companion app for Pandora's Box & Frantic
-            by Rulefactory.
-          </span>
-        </div>
-
-        {/* Right: Credit link and disclaimer modal trigger */}
-        <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
+    <footer className="mt-auto border-t border-neutral-200/70 pt-6 pb-40 lg:pb-8 dark:border-white/[0.06]">
+      {/* Phones & tablets: centred stack (links first, then the notice);
+          desktop: notice on the left, links on the right. */}
+      <div className="page-container flex flex-col items-center gap-4 text-center text-xs text-neutral-500 lg:flex-row lg:justify-between lg:gap-6 lg:text-left dark:text-neutral-400">
+        <nav
+          aria-label={t.settings.aboutLegalTitle}
+          className="flex w-full max-w-md flex-wrap items-center justify-center gap-2 lg:order-last lg:w-auto lg:max-w-none lg:flex-nowrap lg:gap-1"
+        >
+          <a
+            href={REPOSITORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost btn-sm"
+            title={t.common.github}
+          >
+            <GitHubIcon className="h-3.5 w-3.5" />
+            GitHub
+          </a>
           <a
             href="https://rulefactory.ch"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-neutral-600 transition-colors hover:text-amber-600 dark:text-neutral-400 dark:hover:text-amber-400"
+            className="btn btn-ghost btn-sm"
             title={t.settings.visitRulefactory}
           >
-            <span>Rulefactory</span>
+            Rulefactory
             <ExternalLink className="h-3 w-3 opacity-60" />
           </a>
-
-          <span className="text-neutral-300 dark:text-neutral-700">•</span>
-
           <button
             type="button"
             onClick={onOpenDisclaimer}
-            className="inline-flex items-center gap-1 font-medium text-neutral-600 transition-colors hover:text-amber-600 dark:text-neutral-400 dark:hover:text-amber-400"
+            className="btn btn-ghost btn-sm basis-full whitespace-normal sm:basis-auto"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-500" />
-            <span>{t.settings.disclaimerTitle}</span>
+            {t.settings.disclaimerTitle}
           </button>
-        </div>
+        </nav>
+
+        <p className="max-w-md leading-relaxed text-balance lg:max-w-xl">
+          <span className="font-semibold text-neutral-700 dark:text-neutral-300">
+            © {currentYear}
+          </span>{' '}
+          · {t.settings.copyright}
+        </p>
       </div>
     </footer>
   );

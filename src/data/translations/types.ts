@@ -16,6 +16,11 @@ export interface TranslationStrings {
     themeSystem: string;
     players: string;
     doubleSpecialActive: string;
+    github: string;
+    backToTop: string;
+    showMore: string;
+    showLess: string;
+    playersInDanger: string;
   };
   nav: {
     scoreboard: string;
@@ -90,6 +95,11 @@ export interface TranslationStrings {
     activeRuleCard: string;
     noActiveRuleCard: string;
     drawRuleCard: string;
+    pointsLeft: string;
+    limitReached: string;
+    overLimit: string;
+    matchActions: string;
+    roundsShort: string;
     endReason?: {
       destination: string;
       deck_empty: string;
@@ -236,6 +246,7 @@ export interface TranslationStrings {
     concludeMatch: string;
     reviewBoard: string;
     viewScoreboard: string;
+    limit: string;
   };
   events: {
     identityTheft: string;
