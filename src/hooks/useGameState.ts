@@ -32,6 +32,7 @@ import {
   saveGameStateToStorage,
   loadSavedLanguage,
   saveLanguageToStorage,
+  isRecord,
   sanitizeGameState,
   MIN_TARGET_SCORE,
 } from '@/utils/storage';
@@ -301,9 +302,9 @@ export function useGameState() {
 
   const importGameState = useCallback((jsonString: string): boolean => {
     try {
-      const parsed = JSON.parse(jsonString);
-      const candidate = parsed && parsed.gameState ? parsed.gameState : parsed;
-      const stateToLoad = sanitizeGameState(candidate);
+      const parsed: unknown = JSON.parse(jsonString);
+      const candidate = isRecord(parsed) ? parsed.gameState : undefined;
+      const stateToLoad = sanitizeGameState(candidate || parsed);
       if (!stateToLoad) throw new Error('Invalid game state structure');
 
       setGameState(stateToLoad);

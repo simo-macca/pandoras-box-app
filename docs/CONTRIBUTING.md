@@ -44,7 +44,7 @@ Thank you for helping improve the app! This guide covers the workflow, coding st
 - **Accessibility** — buttons need accessible names (`aria-label` for icon-only buttons); dialogs use `useModalA11y` plus `role="dialog"` / `aria-modal="true"`.
 - **Imports** — use the `@/` alias (it points to `src/`) for anything outside the current folder: `import { calculateHandPoints } from '@/utils/scoring'`. Keep `./` for files in the same folder. Tests use `@/` for the module under test too; the existing tests still import it with `../` (ESLint allows that one level in `__tests__/`) and are switched when edited. ESLint rejects any other `../` import. The alias is defined in both `tsconfig.json` (`paths`) and `vite.config.ts` (`resolve.alias`); keep them in sync.
 - **Asset URLs** — build them from `import.meta.env.BASE_URL`, never as hard-coded `/…` paths.
-- **Formatting** — Prettier with `prettier-plugin-tailwindcss` (class sorting). ESLint enforces React Hooks rules.
+- **Formatting** — Prettier with `prettier-plugin-tailwindcss` (class sorting). ESLint enforces type-aware TypeScript rules (e.g. no forgotten promises) and the React Hooks rules.
 - **Links in docs** — relative paths only (`../src/...`), no machine-specific paths; anchors must match a heading. `npm run lint:md` checks Markdown and `npm run format:md` fixes it.
 
 ---

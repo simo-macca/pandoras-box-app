@@ -65,7 +65,7 @@ The service worker is only generated for production builds. To test offline beha
 | `npm run preview`       | Serve `dist/` locally (`http://localhost:4173/`).                    |
 | `npm run test`          | Run all tests once (Vitest).                                         |
 | `npm run test:watch`    | Run tests in watch mode.                                             |
-| `npm run lint`          | ESLint, including React Hooks rules.                                 |
+| `npm run lint`          | ESLint: type-aware TypeScript rules and React Hooks rules.           |
 | `npm run lint:md`       | Lint Markdown files with markdownlint-cli2.                          |
 | `npm run type-check`    | TypeScript check without output (`tsc --noEmit`).                    |
 | `npm run format`        | Format everything with Prettier (sorts Tailwind classes).            |

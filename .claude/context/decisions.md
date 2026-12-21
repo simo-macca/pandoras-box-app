@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: type-aware linting (user)
+
+- ESLint uses `recommendedTypeChecked` with `projectService`; `no-explicit-any` is on again. Two rules are off in `__tests__/`: `no-unnecessary-type-assertion` (102 existing `!`) and `no-unsafe-assignment` (Vitest matchers are typed `any`).
+
 ## 2026-12-21: README as a short front page (docs-refresh skill)
 
 - `README.md` holds what the app does, a quick start, the main commands and the docs index; feature details, the full script list and the project structure live only in `docs/`. The rule is in `.claude/rules/docs.md`.

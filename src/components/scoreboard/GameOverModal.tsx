@@ -44,7 +44,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
       };
 
       const fire = (particleRatio: number, opts: confetti.Options) => {
-        confetti({
+        void confetti({
           ...defaults,
           ...opts,
           particleCount: Math.floor(count * particleRatio),

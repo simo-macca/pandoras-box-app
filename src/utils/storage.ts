@@ -119,7 +119,7 @@ const VALID_PRESETS: readonly GameConfig['presetName'][] = [
   'custom',
 ];
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
+export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
 const isFiniteNumber = (v: unknown): v is number =>
