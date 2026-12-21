@@ -29,7 +29,7 @@ export const SettingsLegalSection: React.FC<SettingsLegalSectionProps> = ({
         <div className="flex items-start justify-between gap-3">
           <div>
             <h5 className="text-sm font-bold text-neutral-900 dark:text-white">
-              Rulefactory GmbH
+              Rulefactory AG
             </h5>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
               {t.settings.publisherDesc}
