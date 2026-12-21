@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: TypeScript 6.0 (user)
+
+- From 5.9, with no code or configuration changes. Pinned to `~6.0.3`: typescript-eslint 8 supports versions below 6.1.0, so TypeScript 7 waits for it.
+
 ## 2026-12-22: Vite 8 (user)
 
 - Vite 6 → 8 (7 tested on the way) with `@vitejs/plugin-react` 6. The build is made by Rolldown, so the vendor chunks use `build.rolldownOptions.output.codeSplitting` instead of `manualChunks`; the chunk split stays the same, plus a 0.6 kB runtime file.
