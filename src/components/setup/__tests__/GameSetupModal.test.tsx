@@ -247,4 +247,22 @@ describe('GameSetupModal component', () => {
       false
     );
   });
+
+  it('translates the hints of the colour and remove buttons', () => {
+    const { rerender } = render(
+      <GameSetupModal {...defaultProps} language="it" />
+    );
+    // Alice's red is taken for Bob and Charlie.
+    expect(screen.getAllByTitle('Rosso (già scelto)')).toHaveLength(2);
+    expect(screen.getAllByTitle('Rimuovi giocatore')).toHaveLength(3);
+
+    rerender(
+      <GameSetupModal
+        {...defaultProps}
+        currentPlayers={currentPlayers.slice(0, 2)}
+        language="it"
+      />
+    );
+    expect(screen.getAllByTitle('Servono almeno 2 giocatori')).toHaveLength(2);
+  });
 });

@@ -1,18 +1,24 @@
 import React from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { Language } from '@/types/game';
+import { TRANSLATIONS } from '@/data/translations';
 import { soundEffects } from '@/utils/sound';
 
 interface NumberGridProps {
   counts: Record<number, number>;
   onChange: (counts: Record<number, number>) => void;
+  language: Language;
   disabled?: boolean;
 }
 
 export const NumberGrid: React.FC<NumberGridProps> = ({
   counts,
   onChange,
+  language,
   disabled = false,
 }) => {
+  const t = TRANSLATIONS[language];
+
   const handleIncrement = (num: number) => {
     if (disabled) return;
     soundEffects.playClick();
@@ -38,6 +44,10 @@ export const NumberGrid: React.FC<NumberGridProps> = ({
       {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => {
         const count = counts[num] || 0;
         const isActive = count > 0;
+        const cardName = t.scoring.numberCardName.replace(
+          '{number}',
+          String(num)
+        );
         return (
           <div
             key={num}
@@ -67,7 +77,7 @@ export const NumberGrid: React.FC<NumberGridProps> = ({
                 type="button"
                 onClick={() => handleDecrement(num)}
                 disabled={count === 0 || disabled}
-                aria-label={`Decrease number ${num}`}
+                aria-label={t.scoring.decreaseCard.replace('{card}', cardName)}
                 className="stepper-btn h-8 w-8 shrink-0"
               >
                 <Minus className="h-3.5 w-3.5" />
@@ -85,7 +95,7 @@ export const NumberGrid: React.FC<NumberGridProps> = ({
                 type="button"
                 onClick={() => handleIncrement(num)}
                 disabled={disabled}
-                aria-label={`Increase number ${num}`}
+                aria-label={t.scoring.increaseCard.replace('{card}', cardName)}
                 className="stepper-btn stepper-btn-primary h-8 w-8 shrink-0"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.5]" />

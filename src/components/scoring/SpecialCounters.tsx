@@ -32,7 +32,7 @@ interface CounterRowProps {
   onDecrement: () => void;
   onIncrement: () => void;
   disabled: boolean;
-  ariaLabel: string;
+  language: Language;
   /** Upper bound for the counter (unique cards exist only once). */
   max?: number;
 }
@@ -46,7 +46,7 @@ const CounterRow: React.FC<CounterRowProps> = ({
   onDecrement,
   onIncrement,
   disabled,
-  ariaLabel,
+  language,
   max,
 }) => (
   <div
@@ -76,7 +76,10 @@ const CounterRow: React.FC<CounterRowProps> = ({
         type="button"
         onClick={onDecrement}
         disabled={count === 0 || disabled}
-        aria-label={`Decrease ${ariaLabel}`}
+        aria-label={TRANSLATIONS[language].scoring.decreaseCard.replace(
+          '{card}',
+          title
+        )}
         className="stepper-btn"
       >
         <Minus className="h-4 w-4" />
@@ -88,7 +91,10 @@ const CounterRow: React.FC<CounterRowProps> = ({
         type="button"
         onClick={onIncrement}
         disabled={disabled || (max !== undefined && count >= max)}
-        aria-label={`Increase ${ariaLabel}`}
+        aria-label={TRANSLATIONS[language].scoring.increaseCard.replace(
+          '{card}',
+          title
+        )}
         className="stepper-btn"
       >
         <Plus className="h-4 w-4" />
@@ -145,7 +151,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('specialCardsCount', 1, specialCardsCount)
         }
         disabled={disabled}
-        ariaLabel="standard specials"
+        language={language}
       />
 
       {/* Curse Card (13 pts) */}
@@ -160,7 +166,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('curseCount', 1, curseCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="curse card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -176,7 +182,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('theEndCount', 1, theEndCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="the end card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -192,7 +198,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('fuckYouCount', 1, fuckYouCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="fuck you card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -208,7 +214,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('mimicryCount', 1, mimicryCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="mimicry card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
     </div>

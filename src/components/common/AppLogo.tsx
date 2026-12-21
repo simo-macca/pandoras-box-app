@@ -3,13 +3,14 @@ import React from 'react';
 interface AppLogoProps {
   className?: string;
   size?: number;
+  /** Empty by default: the app name is written next to the logo. */
   alt?: string;
 }
 
 export const AppLogo: React.FC<AppLogoProps> = ({
   className = 'h-9 w-9 sm:h-10 sm:w-10',
   size,
-  alt = "Frantic: Pandora's Box Logo",
+  alt = '',
 }) => {
   return (
     <img

@@ -86,6 +86,7 @@ export const StatsOverviewCards: React.FC<StatsOverviewCardsProps> = ({
           <HelpTooltip
             title={t.scoreboard.limitHelpTitle}
             content={t.scoreboard.limitHelpDesc}
+            language={language}
             align="right"
             placement="bottom"
           />
@@ -105,6 +106,7 @@ export const StatsOverviewCards: React.FC<StatsOverviewCardsProps> = ({
           <HelpTooltip
             title={t.scoreboard.dangerHelpTitle}
             content={t.scoreboard.dangerHelpDesc}
+            language={language}
             align="right"
             placement="bottom"
           />

@@ -24,6 +24,8 @@ export const fr: TranslationStrings = {
     showMore: 'Voir plus',
     showLess: 'Voir moins',
     playersInDanger: '{count} en danger',
+    moreInfo: 'Infos : {title}',
+    closeInfo: 'Fermer les infos',
   },
   nav: {
     scoreboard: 'Classement',
@@ -73,6 +75,9 @@ export const fr: TranslationStrings = {
     roundLimit: 'Limite de Manches (règle maison)',
     roundLimitUnlimited: 'Pas de Limite (Points Seuls)',
     roundLimitRounds: 'manches',
+    colorTaken: '{color} (déjà choisie)',
+    minPlayersRequired: '2 joueurs minimum requis',
+    removePlayer: 'Retirer le joueur',
   },
   scoreboard: {
     lowestScoreLeads: 'Le score le plus bas mène',
@@ -157,6 +162,9 @@ export const fr: TranslationStrings = {
     roundDeletedSuccess: 'Manche supprimée avec succès !',
     undo: 'Annuler',
     undoSuccess: 'Action annulée !',
+    increaseCard: 'Augmenter le nombre : {card}',
+    decreaseCard: 'Réduire le nombre : {card}',
+    numberCardName: 'Carte Chiffre {number}',
   },
   rulecards: {
     title: "Cartes Règle Pandora's Box",

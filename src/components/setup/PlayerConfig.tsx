@@ -81,6 +81,10 @@ export const PlayerConfig: React.FC<PlayerConfigProps> = ({
                     other.id !== player.id && other.color === colorOption
                 );
 
+                const colorLabel = isTakenByOther
+                  ? t.setup.colorTaken.replace('{color}', theme.label[language])
+                  : theme.label[language];
+
                 return (
                   <button
                     key={colorOption}
@@ -101,7 +105,8 @@ export const PlayerConfig: React.FC<PlayerConfigProps> = ({
                           : 'hover:scale-110'
                     }`}
                     style={{ backgroundColor: theme.hex }}
-                    title={`${theme.label[language] || theme.label.en}${isTakenByOther ? ' (Already picked)' : ''}`}
+                    aria-label={colorLabel}
+                    title={colorLabel}
                   >
                     {isSelected && (
                       <Check className="h-3.5 w-3.5 stroke-3 text-white drop-shadow-sm" />
@@ -116,10 +121,11 @@ export const PlayerConfig: React.FC<PlayerConfigProps> = ({
               disabled={players.length <= 2}
               onClick={() => handleRemove(player.id)}
               className="btn-icon hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
+              aria-label={t.setup.removePlayer}
               title={
                 players.length <= 2
-                  ? 'Minimum 2 players required'
-                  : 'Remove player'
+                  ? t.setup.minPlayersRequired
+                  : t.setup.removePlayer
               }
             >
               <Trash2 className="h-4 w-4" />

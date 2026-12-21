@@ -21,6 +21,8 @@ export interface TranslationStrings {
     showMore: string;
     showLess: string;
     playersInDanger: string;
+    moreInfo: string;
+    closeInfo: string;
   };
   nav: {
     scoreboard: string;
@@ -66,6 +68,9 @@ export interface TranslationStrings {
     roundLimit: string;
     roundLimitUnlimited: string;
     roundLimitRounds: string;
+    colorTaken: string;
+    minPlayersRequired: string;
+    removePlayer: string;
   };
   scoreboard: {
     lowestScoreLeads: string;
@@ -150,6 +155,9 @@ export interface TranslationStrings {
     roundDeletedSuccess: string;
     undo: string;
     undoSuccess: string;
+    increaseCard: string;
+    decreaseCard: string;
+    numberCardName: string;
   };
   rulecards: {
     title: string;
