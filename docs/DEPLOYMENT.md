@@ -20,13 +20,14 @@ npm run build
 ```
 
 1. `tsc -b` — type-check.
-2. `vite build` — bundle, minify and hash assets; copy `public/` (icons, manifest, `rules/*.pdf`); generate the service worker.
+2. `vite build` — bundle, minify and hash assets; copy `public/` (icons, manifest, `rules/*.pdf`); write the licences of the libraries bundled in the app to `third-party-licenses.md`; generate the service worker.
 
 ```text
 dist/
 ├── index.html             # Meta tags with absolute Open Graph URLs
 ├── assets/                # Hashed JS and CSS
 ├── rules/                 # Official rulebook PDFs
+├── third-party-licenses.md # Licences of the bundled libraries
 ├── sw.js, workbox-*.js    # Service worker (offline precache)
 ├── registerSW.js
 ├── robots.txt, sitemap.xml # Generated at build time (sitemap only when the URL is known)
