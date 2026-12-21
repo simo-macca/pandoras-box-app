@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - New scripts `npm run validate:full` (all checks plus the build) and `npm run fix` (all auto-fixers); CI runs `validate:full` as one step instead of its own list of checks.
 - `README.md` is a short front page; details that were only there moved to `docs/`. Fixed a broken link and outdated file lists, import rule and release steps in `docs/`.
 - `.gitignore` ignores `personal/` (personal notes and guides).
+- Event entries (Identity Theft, Seppuku, late joiner) have exact types, and their details are validated when a saved match, a backup or an undo snapshot is loaded. ESLint rejects `any`.
 
 ### Fixed
 

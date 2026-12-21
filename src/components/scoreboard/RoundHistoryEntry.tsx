@@ -11,15 +11,10 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import {
-  HandScore,
-  Language,
-  Player,
-  RoundEntry,
-  SeppukuEventMetadata,
-} from '@/types/game';
+import { HandScore, Language, Player, RoundEntry } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
 import { RULE_CARDS_DATA } from '@/data/ruleCards';
+import { getSeppukuChoices } from '@/utils/events';
 import { SEPPUKU_POINTS } from '@/utils/scoring';
 import { PAWN_COLORS } from '@/utils/colors';
 import { HistoryScoreCell, ScoreCellTone } from './HistoryScoreCell';
@@ -163,8 +158,7 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
 
   const renderCell = (player: Player, score: HandScore) => {
     if (kind === 'seppuku') {
-      const metadata = round.eventMetadata as SeppukuEventMetadata | undefined;
-      const outcome = metadata?.choices?.[player.id]?.outcome;
+      const outcome = getSeppukuChoices(round)?.[player.id];
       const isRiskNumber =
         outcome === 'risk_number' ||
         score.totalPoints === SEPPUKU_POINTS.risk_number;

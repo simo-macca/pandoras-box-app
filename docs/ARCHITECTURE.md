@@ -223,7 +223,8 @@ Order of evaluation: Doomsday (50) or winner (0, −10 if Time Bomb defused) or 
 
 - players need a unique string `id`; blank names and unknown colours are repaired;
 - the limit is clamped to at least 50; invalid presets become `custom`; invalid round limits are dropped;
-- rounds without a `scores` object and scores without a finite `totalPoints` are discarded.
+- rounds without a `scores` object and scores without a finite `totalPoints` are discarded;
+- unknown event types and event details that don't fit their type are dropped; the entry and its points stay.
 
 It is used when loading from storage, importing a JSON backup and restoring an undo snapshot. All storage calls are wrapped in `try/catch` (private mode, quota errors).
 

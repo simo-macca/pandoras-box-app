@@ -36,7 +36,7 @@ Thank you for helping improve the app! This guide covers the workflow, coding st
 
 ## Coding Standards
 
-- **TypeScript** — strict mode; type function signatures and hook return values; avoid `any`. Shared models live in [`src/types/`](../src/types/).
+- **TypeScript** — strict mode; type function signatures and hook return values; no `any` (ESLint rejects it). Shared models live in [`src/types/`](../src/types/).
 - **Pure domain logic** — scoring belongs in [`src/utils/scoring.ts`](../src/utils/scoring.ts), standings and the game-over rule in [`src/utils/stats.ts`](../src/utils/stats.ts), score-changing events in [`src/utils/events.ts`](../src/utils/events.ts) — all without React imports.
 - **Rules fidelity** — any rule value must be backed by the official rulebook. Cite the page in a comment or test name. Mark non-official behaviour as a _house rule_ in the UI and in [GAME_RULES.md](GAME_RULES.md#app-specific-house-rules).
 - **Untrusted data** — anything read from storage or files goes through `sanitizeGameState()`.
