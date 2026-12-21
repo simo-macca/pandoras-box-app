@@ -39,7 +39,8 @@ function compareVersionSuffixes(a: string, b: string): number {
   const pb = parse(b);
   if (!pa || !pb) return pa ? 1 : pb ? -1 : 0;
   for (let i = 0; i < 3; i += 1) {
-    if (pa[i] !== pb[i]) return pa[i] - pb[i];
+    const difference = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (difference !== 0) return difference;
   }
   return 0;
 }
@@ -58,9 +59,10 @@ export function readVersionedItem(key: string, prefix: string): string | null {
     .sort((a, b) =>
       compareVersionSuffixes(a.slice(prefix.length), b.slice(prefix.length))
     );
-  if (legacyKeys.length === 0) return null;
+  const newestKey = legacyKeys[legacyKeys.length - 1];
+  if (newestKey === undefined) return null;
 
-  const value = localStorage.getItem(legacyKeys[legacyKeys.length - 1]);
+  const value = localStorage.getItem(newestKey);
   if (value === null) return null;
   localStorage.setItem(key, value);
   legacyKeys.forEach((k) => localStorage.removeItem(k));
@@ -223,7 +225,7 @@ export function sanitizeGameState(input: unknown): GameState | null {
         : `Player ${idx + 1}`;
     const color = VALID_COLORS.includes(raw.color as PlayerColor)
       ? (raw.color as PlayerColor)
-      : VALID_COLORS[idx % VALID_COLORS.length];
+      : (VALID_COLORS[idx % VALID_COLORS.length] ?? 'red');
     players.push({ id: raw.id, name, color });
   });
   if (players.length === 0) return null;

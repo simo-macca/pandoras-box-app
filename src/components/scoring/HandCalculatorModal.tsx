@@ -59,10 +59,10 @@ export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = ({
 
   useModalA11y(isOpen, onClose);
 
-  if (!isOpen || players.length === 0) return null;
-
   const activePlayer =
     players.find((p) => p.id === selectedPlayerId) ?? players[0];
+  if (!isOpen || !activePlayer) return null;
+
   const handLocked = currentScore.isWinner || Boolean(currentScore.isDoomsday);
 
   const handleSubmit = () => {

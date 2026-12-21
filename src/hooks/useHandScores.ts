@@ -91,9 +91,7 @@ export function useHandScores({
     if (!isOpen) return;
 
     setSelectedPlayerId((prev) =>
-      players.length > 0 && !players.some((p) => p.id === prev)
-        ? players[0].id
-        : prev
+      players.some((p) => p.id === prev) ? prev : (players[0]?.id ?? prev)
     );
 
     const initial: ScoreMap = {};

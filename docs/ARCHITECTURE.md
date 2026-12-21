@@ -131,7 +131,10 @@ pandoras-box-app/
 ├── netlify.toml                    # Netlify build, headers and SPA fallback
 ├── vite.config.ts                  # Vite, PWA, base path, site-URL injection,
 │                                   # robots.txt / sitemap.xml, Vitest
-└── tsconfig.json · eslint.config.js · .prettierrc
+├── tsconfig.json                   # Points to tsconfig.app.json (app, strict index
+│                                   # checks) and tsconfig.test.json (tests); both
+│                                   # extend tsconfig.base.json
+└── eslint.config.js · .prettierrc
 ```
 
 Tests live next to the code in `__tests__/` folders.

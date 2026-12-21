@@ -54,7 +54,7 @@ export const RuleCardDrawer: React.FC<RuleCardDrawerProps> = ({
     let steps = 0;
     intervalRef.current = setInterval(() => {
       const card = deck[Math.floor(Math.random() * deck.length)];
-      setSelectedCardId(card.id);
+      if (card) setSelectedCardId(card.id);
       steps += 1;
       if (steps >= SHUFFLE_STEPS && intervalRef.current) {
         clearInterval(intervalRef.current);

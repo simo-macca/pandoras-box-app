@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: strict index checks for app code only (user)
+
+- `noUncheckedIndexedAccess` in `tsconfig.app.json`; tests use `tsconfig.test.json` without it (187 findings against 12 in app code). `type-check` is `tsc -b`, because `tsc --noEmit` on the referencing `tsconfig.json` checks nothing.
+
 ## 2026-12-22: coverage as a report, not a gate (user)
 
 - `npm run test:coverage` (`@vitest/coverage-v8`), no minimum, not part of `validate`. First run: 68.5 % of statements; `src/components/layout/`, `App.tsx` and `GameOverModal` had no tests.

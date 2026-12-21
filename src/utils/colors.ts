@@ -171,6 +171,18 @@ export const ALL_PLAYER_COLORS: PlayerColor[] = [
   'pink',
 ];
 
+/** First colour nobody uses yet; when all are taken, one by position. */
+export function pickPlayerColor(
+  used: ReadonlySet<PlayerColor>,
+  position: number
+): PlayerColor {
+  return (
+    ALL_PLAYER_COLORS.find((c) => !used.has(c)) ??
+    ALL_PLAYER_COLORS[position % ALL_PLAYER_COLORS.length] ??
+    'red'
+  );
+}
+
 export const ALL_PAWN_COLORS: PlayerColor[] = ALL_PLAYER_COLORS;
 
 export function getPlayerColorTheme(color: PlayerColor): PawnTheme {

@@ -6,7 +6,7 @@ import { TRANSLATIONS } from '@/data/translations';
 import { PlayerConfig } from './PlayerConfig';
 import { ScoreLimitSelector } from './ScoreLimitSelector';
 import { RoundLimitSelector } from './RoundLimitSelector';
-import { ALL_PLAYER_COLORS } from '@/utils/colors';
+import { ALL_PLAYER_COLORS, pickPlayerColor } from '@/utils/colors';
 import { soundEffects } from '@/utils/sound';
 import { getRecommendedPresets } from '@/utils/scoring';
 import { useModalA11y } from '@/hooks/useModalA11y';
@@ -57,9 +57,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
         let color = p.color;
         // White and black are not offered (black cards are not a colour).
         if (used.has(color) || !ALL_PLAYER_COLORS.includes(color)) {
-          const available = ALL_PLAYER_COLORS.find((c) => !used.has(c));
-          color =
-            available || ALL_PLAYER_COLORS[idx % ALL_PLAYER_COLORS.length];
+          color = pickPlayerColor(used, idx);
         }
         used.add(color);
         return { ...p, color };
@@ -85,9 +83,7 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
   const handleAddPlayer = () => {
     if (draftPlayers.length >= 8) return;
     const usedColors = new Set(draftPlayers.map((p) => p.color));
-    const nextColor: PlayerColor =
-      ALL_PLAYER_COLORS.find((c: PlayerColor) => !usedColors.has(c)) ||
-      ALL_PLAYER_COLORS[draftPlayers.length % ALL_PLAYER_COLORS.length];
+    const nextColor = pickPlayerColor(usedColors, draftPlayers.length);
 
     const newPlayer: Player = {
       id: `p_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,

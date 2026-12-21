@@ -68,7 +68,7 @@ The service worker is only generated for production builds. To test offline beha
 | `npm run test:coverage` | Run all tests once and report how much of `src/` they cover.         |
 | `npm run lint`          | ESLint: type-aware TypeScript rules and React Hooks rules.           |
 | `npm run lint:md`       | Lint Markdown files with markdownlint-cli2.                          |
-| `npm run type-check`    | TypeScript check without output (`tsc --noEmit`).                    |
+| `npm run type-check`    | TypeScript check of app code and tests, emits nothing (`tsc -b`).    |
 | `npm run format`        | Format everything with Prettier (sorts Tailwind classes).            |
 | `npm run format:check`  | Check formatting without writing.                                    |
 | `npm run format:md`     | Format and autofix Markdown (Prettier, then markdownlint `--fix`).   |
