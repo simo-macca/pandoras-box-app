@@ -160,7 +160,7 @@ export const COLOURED_SPECIAL_CARDS: CardItem[] = [
     },
     tip: {
       en: 'Snatch an opponent’s winning card or inspect their hidden hand.',
-      de: 'Reiß dem Gegner den Matchball weg und verschaff dir Einblick.',
+      de: 'Reiss dem Gegner den Matchball weg und verschaff dir Einblick.',
       it: 'Sottrai l’ultima carta e scopri le strategie segrete del rivale.',
       fr: 'Volez la carte de la victoire et observez la main adverse.',
     },

@@ -1,8 +1,8 @@
-import { PlayerColor } from '@/types/game';
+import { Language, PlayerColor } from '@/types/game';
 
 export interface PawnTheme {
   name: string;
-  label: Record<string, string>;
+  label: Record<Language, string>;
   hex: string;
   badgeBg: string;
   badgeText: string;
@@ -102,7 +102,7 @@ export const PAWN_COLORS: Record<PlayerColor, PawnTheme> = {
   },
   white: {
     name: 'White',
-    label: { en: 'White', de: 'Weiß', it: 'Bianco', fr: 'Blanc' },
+    label: { en: 'White', de: 'Weiss', it: 'Bianco', fr: 'Blanc' },
     hex: '#f8fafc',
     badgeBg: 'bg-slate-100/15',
     badgeText: 'text-slate-100',

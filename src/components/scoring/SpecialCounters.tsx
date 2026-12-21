@@ -32,7 +32,7 @@ interface CounterRowProps {
   onDecrement: () => void;
   onIncrement: () => void;
   disabled: boolean;
-  ariaLabel: string;
+  language: Language;
   /** Upper bound for the counter (unique cards exist only once). */
   max?: number;
 }
@@ -46,7 +46,7 @@ const CounterRow: React.FC<CounterRowProps> = ({
   onDecrement,
   onIncrement,
   disabled,
-  ariaLabel,
+  language,
   max,
 }) => (
   <div
@@ -76,7 +76,10 @@ const CounterRow: React.FC<CounterRowProps> = ({
         type="button"
         onClick={onDecrement}
         disabled={count === 0 || disabled}
-        aria-label={`Decrease ${ariaLabel}`}
+        aria-label={TRANSLATIONS[language].scoring.decreaseCard.replace(
+          '{card}',
+          title
+        )}
         className="stepper-btn"
       >
         <Minus className="h-4 w-4" />
@@ -88,7 +91,10 @@ const CounterRow: React.FC<CounterRowProps> = ({
         type="button"
         onClick={onIncrement}
         disabled={disabled || (max !== undefined && count >= max)}
-        aria-label={`Increase ${ariaLabel}`}
+        aria-label={TRANSLATIONS[language].scoring.increaseCard.replace(
+          '{card}',
+          title
+        )}
         className="stepper-btn"
       >
         <Plus className="h-4 w-4" />
@@ -136,7 +142,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.SPECIAL}
         tileClass="bg-purple-500/15 text-purple-700 dark:text-purple-300"
         title={t.scoring.standardSpecials}
-        subtitle={`Skip, Gift, Thief, Exchange, etc. (+${CARD_POINTS.SPECIAL} pts)`}
+        subtitle={`${t.scoring.standardSpecialsHint} (+${CARD_POINTS.SPECIAL} ${t.scoreboard.pts})`}
         count={specialCardsCount}
         onDecrement={() =>
           updateCounter('specialCardsCount', -1, specialCardsCount)
@@ -145,7 +151,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
           updateCounter('specialCardsCount', 1, specialCardsCount)
         }
         disabled={disabled}
-        ariaLabel="standard specials"
+        language={language}
       />
 
       {/* Curse Card (13 pts) */}
@@ -153,14 +159,14 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.CURSE}
         tileClass="bg-rose-500/15 text-rose-700 dark:text-rose-300"
         title={t.scoring.curseCard}
-        subtitle={`+${CARD_POINTS.CURSE} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.CURSE} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={curseCount}
         onDecrement={() => updateCounter('curseCount', -1, curseCount)}
         onIncrement={() =>
           updateCounter('curseCount', 1, curseCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="curse card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -169,14 +175,14 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.THE_END}
         tileClass="bg-amber-500/15 text-amber-700 dark:text-amber-300"
         title={t.scoring.theEndCard}
-        subtitle={`+${CARD_POINTS.THE_END} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.THE_END} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={theEndCount}
         onDecrement={() => updateCounter('theEndCount', -1, theEndCount)}
         onIncrement={() =>
           updateCounter('theEndCount', 1, theEndCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="the end card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -185,14 +191,14 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.FUCK_YOU}
         tileClass="bg-neutral-900 text-white dark:bg-white dark:text-neutral-950"
         title={t.scoring.fuckYouCard}
-        subtitle={`+${CARD_POINTS.FUCK_YOU} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.FUCK_YOU} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={fuckYouCount}
         onDecrement={() => updateCounter('fuckYouCount', -1, fuckYouCount)}
         onIncrement={() =>
           updateCounter('fuckYouCount', 1, fuckYouCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="fuck you card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
 
@@ -201,14 +207,14 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.MIMICRY}
         tileClass="bg-blue-500/15 text-blue-700 dark:text-blue-300"
         title={t.scoring.mimicryCard}
-        subtitle={`+${CARD_POINTS.MIMICRY} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.MIMICRY} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={mimicryCount}
         onDecrement={() => updateCounter('mimicryCount', -1, mimicryCount)}
         onIncrement={() =>
           updateCounter('mimicryCount', 1, mimicryCount, UNIQUE_CARD_LIMIT)
         }
         disabled={disabled}
-        ariaLabel="mimicry card"
+        language={language}
         max={UNIQUE_CARD_LIMIT}
       />
     </div>

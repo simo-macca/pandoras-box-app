@@ -1,9 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Info, X } from 'lucide-react';
+import { Language } from '@/types/game';
+import { TRANSLATIONS } from '@/data/translations';
 
 interface HelpTooltipProps {
   title: string;
   content: string;
+  language: Language;
   size?: 'sm' | 'md';
   align?: 'left' | 'center' | 'right';
   /** Open above (default) or below the icon. */
@@ -14,11 +17,13 @@ interface HelpTooltipProps {
 export const HelpTooltip: React.FC<HelpTooltipProps> = ({
   title,
   content,
+  language,
   size = 'sm',
   align = 'center',
   placement = 'top',
   className = '',
 }) => {
+  const t = TRANSLATIONS[language];
   // Hover shows a preview; a click pins the box open until it is closed
   // (X, click outside or Escape), so it does not vanish when the pointer leaves.
   const [isHovered, setIsHovered] = useState(false);
@@ -81,7 +86,7 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
           if (isPinned) close();
           else setIsPinned(true);
         }}
-        aria-label={`Info: ${title}`}
+        aria-label={t.common.moreInfo.replace('{title}', title)}
         aria-expanded={isOpen}
         className={`rounded-full p-1 text-neutral-400 transition-colors hover:text-amber-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:hover:text-amber-400 ${
           size === 'sm' ? 'h-5 w-5' : 'h-6 w-6'
@@ -107,7 +112,7 @@ export const HelpTooltip: React.FC<HelpTooltipProps> = ({
                   close();
                 }}
                 className="btn-icon -my-1 -mr-1 h-7 w-7 rounded-lg"
-                aria-label="Close info"
+                aria-label={t.common.closeInfo}
               >
                 <X className="h-3.5 w-3.5" />
               </button>

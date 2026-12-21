@@ -24,6 +24,8 @@ export const de: TranslationStrings = {
     showMore: 'Mehr anzeigen',
     showLess: 'Weniger anzeigen',
     playersInDanger: '{count} in Gefahr',
+    moreInfo: 'Info: {title}',
+    closeInfo: 'Info schliessen',
   },
   nav: {
     scoreboard: 'Spielstand',
@@ -73,6 +75,11 @@ export const de: TranslationStrings = {
     roundLimit: 'Rundenlimit (Hausregel)',
     roundLimitUnlimited: 'Kein Rundenlimit (nur Punkte)',
     roundLimitRounds: 'Runden',
+    colorTaken: '{color} (bereits vergeben)',
+    minPlayersRequired: 'Mindestens 2 Personen erforderlich',
+    removePlayer: 'Person entfernen',
+    playerRange: 'Min. 2 — max. 8',
+    slotsLeft: 'noch {count}',
   },
   scoreboard: {
     lowestScoreLeads: 'Tiefste Punktzahl führt',
@@ -157,6 +164,10 @@ export const de: TranslationStrings = {
     roundDeletedSuccess: 'Runde erfolgreich gelöscht!',
     undo: 'Rückgängig',
     undoSuccess: 'Aktion rückgängig gemacht!',
+    increaseCard: 'Anzahl erhöhen: {card}',
+    decreaseCard: 'Anzahl verringern: {card}',
+    numberCardName: 'Zahlenkarte {number}',
+    standardSpecialsHint: 'Skip, Gift, Thief, Exchange usw.',
   },
   rulecards: {
     title: "Pandora's Box Regelkarten",
@@ -215,7 +226,7 @@ export const de: TranslationStrings = {
       passing: 'Passieren',
       landing: 'Landen',
       reaction: 'Reaktion',
-      white: 'Weiße Karten',
+      white: 'Weisse Karten',
     },
   },
   settings: {
@@ -245,9 +256,14 @@ export const de: TranslationStrings = {
     aboutLegalTitle: 'Über & Rechtliches',
     disclaimerTitle: 'Rechtlicher Hinweis & Disclaimer',
     fullDisclaimer:
-      "Pandora's Box ist ein von Rulefactory entwickeltes und veröffentlichtes Spiel. Diese Website ist ein inoffizielles, nicht-kommerzielles Begleitwerkzeug, das ausschließlich zur Punktezählung und als Regelreferenz dient. Sie steht in keiner Verbindung zu Rulefactory und wird von diesen weder unterstützt noch gesponsert. Alle Marken, Logos und urheberrechtlich geschützten Materialien gehören ihren jeweiligen Eigentümern.",
+      "Pandora's Box ist ein von Rulefactory entwickeltes und veröffentlichtes Spiel. Diese Website ist ein inoffizielles, nicht-kommerzielles Begleitwerkzeug, das ausschliesslich zur Punktezählung und als Regelreferenz dient. Sie steht in keiner Verbindung zu Rulefactory und wird von diesen weder unterstützt noch gesponsert. Alle Marken, Logos und urheberrechtlich geschützten Materialien gehören ihren jeweiligen Eigentümern.",
     visitRulefactory: 'Offizielle Rulefactory-Website',
     unofficialNotice: 'Inoffizielles Begleitwerkzeug',
+    publisherDesc:
+      "Ursprünglicher Entwickler und Verlag von Frantic und Pandora's Box.",
+    publisher: 'Verlag',
+    aboutProject:
+      'Open-Source-Projekt der Community unter der MIT-Lizenz. Für Spielende gemacht: Es ergänzt Spielrunden am Tisch um automatische Punktezählung und ein Regelnachschlagewerk.',
   },
   gameOver: {
     title: 'Spiel beendet!',
@@ -308,5 +324,7 @@ export const de: TranslationStrings = {
     seppukuBadgeNoRisk: 'Kein Risiko (+21)',
     editSeppukuTooltip: 'Seppuku-Auswahl bearbeiten',
     lateJoiner: 'Später Beitritt',
+    seppukuDetail: 'Punkte angepasst',
+    lateJoinerDetail: '{player} startet mit {points}',
   },
 };

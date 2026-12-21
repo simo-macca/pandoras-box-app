@@ -134,10 +134,18 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
     }[kind];
     const Icon = meta.icon;
     const metadata = round.eventMetadata;
-    const detail =
-      kind === 'identity-theft' && metadata && 'lowPlayerName' in metadata
-        ? `${metadata.lowPlayerName} (${metadata.lowScoreBefore} pts) ⇄ ${metadata.highPlayerName} (${metadata.highScoreBefore} pts)`
-        : round.notes;
+    const pts = t.scoreboard.pts;
+    // Built from the saved details: `round.notes` was written in English.
+    let detail = round.notes;
+    if (kind === 'seppuku') {
+      detail = t.events.seppukuDetail;
+    } else if (metadata && 'lowPlayerName' in metadata) {
+      detail = `${metadata.lowPlayerName} (${metadata.lowScoreBefore} ${pts}) ⇄ ${metadata.highPlayerName} (${metadata.highScoreBefore} ${pts})`;
+    } else if (metadata && 'startingScore' in metadata) {
+      detail = t.events.lateJoinerDetail
+        .replace('{points}', `${metadata.startingScore} ${pts}`)
+        .replace('{player}', () => metadata.playerName);
+    }
 
     return (
       <>
@@ -174,6 +182,7 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
         <HistoryScoreCell
           playerName={player.name}
           points={score.totalPoints}
+          language={language}
           signed
           tone={tone}
           badge={badge}
@@ -186,6 +195,7 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
         <HistoryScoreCell
           playerName={player.name}
           points={score.totalPoints}
+          language={language}
           signed
           tone="emerald"
           badge={t.events.lateJoiner}
@@ -199,6 +209,7 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
         <HistoryScoreCell
           playerName={player.name}
           points={score.totalPoints}
+          language={language}
           signed
           tone={swapped ? 'indigo' : 'neutral'}
           badge={swapped ? t.events.swappedPoints : undefined}
@@ -212,6 +223,7 @@ export const RoundHistoryEntry: React.FC<RoundHistoryEntryProps> = ({
       <HistoryScoreCell
         playerName={player.name}
         points={score.totalPoints}
+        language={language}
         tone={score.isWinner ? 'winner' : 'neutral'}
         badge={
           score.isWinner ? (

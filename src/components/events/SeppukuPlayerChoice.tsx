@@ -58,8 +58,8 @@ const OPTION_STYLES: Record<
 
 const OUTCOMES: SeppukuOutcome[] = ['risk_number', 'risk_special', 'no_risk'];
 
-const formatPoints = (points: number) =>
-  `${points > 0 ? '+' : ''}${points} pts`;
+const formatPoints = (points: number, unit: string) =>
+  `${points > 0 ? '+' : ''}${points} ${unit}`;
 
 /** One player's Seppuku decision (rulebook p. 16). */
 export const SeppukuPlayerChoice: React.FC<SeppukuPlayerChoiceProps> = ({
@@ -100,7 +100,7 @@ export const SeppukuPlayerChoice: React.FC<SeppukuPlayerChoiceProps> = ({
           </span>
         </div>
         <span className={`score-number text-sm ${OPTION_STYLES[choice].total}`}>
-          {formatPoints(SEPPUKU_POINTS[choice])}
+          {formatPoints(SEPPUKU_POINTS[choice], t.scoreboard.pts)}
         </span>
       </div>
 
@@ -109,7 +109,10 @@ export const SeppukuPlayerChoice: React.FC<SeppukuPlayerChoiceProps> = ({
           const styles = OPTION_STYLES[outcome];
           const Icon = styles.icon;
           const isSelected = choice === outcome;
-          const points = formatPoints(SEPPUKU_POINTS[outcome]);
+          const points = formatPoints(
+            SEPPUKU_POINTS[outcome],
+            t.scoreboard.pts
+          );
           return (
             <button
               key={outcome}

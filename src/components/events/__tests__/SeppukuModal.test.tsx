@@ -143,4 +143,11 @@ describe('SeppukuModal component', () => {
       undefined
     );
   });
+
+  it('names the choices with the points unit of the chosen language', () => {
+    render(<SeppukuModal {...defaultProps} language="de" />);
+    expect(
+      screen.getAllByRole('button', { name: /\(\+21 Pkt\)$/ }).length
+    ).toBeGreaterThan(0);
+  });
 });

@@ -175,6 +175,7 @@ const HandCalculatorDialog: React.FC<HandCalculatorDialogProps> = ({
         <NumberGrid
           counts={currentScore.numberCards ?? {}}
           onChange={(numberCards) => updateCurrentScore({ numberCards })}
+          language={language}
           disabled={handLocked}
         />
       </section>

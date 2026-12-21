@@ -70,11 +70,11 @@ describe('HandCalculatorModal component', () => {
     render(<HandCalculatorModal {...defaultProps} />);
 
     // Add card 5 once (+5 pts)
-    const inc5 = screen.getByLabelText('Increase number 5');
+    const inc5 = screen.getByLabelText('Increase count: number 5');
     await user.click(inc5);
 
     // Add card 10 twice (+20 pts)
-    const inc10 = screen.getByLabelText('Increase number 10');
+    const inc10 = screen.getByLabelText('Increase count: number 10');
     await user.click(inc10);
     await user.click(inc10);
 
@@ -87,11 +87,13 @@ describe('HandCalculatorModal component', () => {
     render(<HandCalculatorModal {...defaultProps} />);
 
     // Add standard special (+7)
-    const incSpecial = screen.getByLabelText('Increase standard specials');
+    const incSpecial = screen.getByLabelText(
+      'Increase count: Standard Specials (7 pts each)'
+    );
     await user.click(incSpecial);
 
     // Add curse card (+13)
-    const incCurse = screen.getByLabelText('Increase curse card');
+    const incCurse = screen.getByLabelText('Increase count: Curse (13 pts)');
     await user.click(incCurse);
 
     // Total should be 20 pts
@@ -103,7 +105,7 @@ describe('HandCalculatorModal component', () => {
     render(<HandCalculatorModal {...defaultProps} />);
 
     // Add some points first
-    const inc10 = screen.getByLabelText('Increase number 10');
+    const inc10 = screen.getByLabelText('Increase count: number 10');
     await user.click(inc10);
     expect(getPlayerTotalBanner()).toHaveTextContent('10 pts');
 
@@ -141,7 +143,7 @@ describe('HandCalculatorModal component', () => {
     const user = userEvent.setup();
     render(<HandCalculatorModal {...defaultProps} />);
 
-    const incCurse = screen.getByLabelText('Increase curse card');
+    const incCurse = screen.getByLabelText('Increase count: Curse (13 pts)');
     await user.click(incCurse);
     expect(incCurse).toBeDisabled();
     expect(getPlayerTotalBanner()).toHaveTextContent('13 pts');
@@ -202,14 +204,14 @@ describe('HandCalculatorModal component', () => {
     );
 
     // Alice gets 10 pts
-    const inc10 = screen.getByLabelText('Increase number 10');
+    const inc10 = screen.getByLabelText('Increase count: number 10');
     await user.click(inc10);
     expect(getPlayerTotalBanner()).toHaveTextContent('10 pts');
 
     // Bob gets 8 pts
     const playerSelect = screen.getByLabelText(/player name:/i);
     await user.selectOptions(playerSelect, 'p2');
-    const inc8 = screen.getByLabelText('Increase number 8');
+    const inc8 = screen.getByLabelText('Increase count: number 8');
     await user.click(inc8);
     expect(getPlayerTotalBanner()).toHaveTextContent('8 pts');
 
@@ -239,7 +241,7 @@ describe('HandCalculatorModal component', () => {
     // Bob has 10 points
     const playerSelect = screen.getByLabelText(/player name:/i);
     await user.selectOptions(playerSelect, 'p2');
-    const inc10 = screen.getByLabelText('Increase number 10');
+    const inc10 = screen.getByLabelText('Increase count: number 10');
     await user.click(inc10);
 
     // Set Table Time Bomb Mode = defused
@@ -276,7 +278,7 @@ describe('HandCalculatorModal component', () => {
     render(<HandCalculatorModal {...defaultProps} />);
 
     // Add card 8
-    const inc8 = screen.getByLabelText('Increase number 8');
+    const inc8 = screen.getByLabelText('Increase count: number 8');
     await user.click(inc8);
     expect(getPlayerTotalBanner()).toHaveTextContent('8 pts');
 
@@ -316,7 +318,7 @@ describe('HandCalculatorModal component', () => {
     const playerSelect = screen.getByLabelText(/player name:/i);
     await user.selectOptions(playerSelect, 'p2');
 
-    const inc10 = screen.getByLabelText('Increase number 10');
+    const inc10 = screen.getByLabelText('Increase count: number 10');
     await user.click(inc10);
 
     // Click Save Round Scores
@@ -348,7 +350,7 @@ describe('HandCalculatorModal component', () => {
     const user = userEvent.setup();
     const { rerender } = render(<HandCalculatorModal {...defaultProps} />);
     await user.selectOptions(screen.getByLabelText(/player name:/i), 'p2');
-    await user.click(screen.getByLabelText('Increase number 5'));
+    await user.click(screen.getByLabelText('Increase count: number 5'));
     expect(getPlayerTotalBanner()).toHaveTextContent('5');
 
     rerender(<HandCalculatorModal {...defaultProps} isOpen={false} />);
@@ -361,7 +363,7 @@ describe('HandCalculatorModal component', () => {
   it('keeps the entered cards when the parent renders again', async () => {
     const user = userEvent.setup();
     const { rerender } = render(<HandCalculatorModal {...defaultProps} />);
-    await user.click(screen.getByLabelText('Increase number 5'));
+    await user.click(screen.getByLabelText('Increase count: number 5'));
 
     rerender(<HandCalculatorModal {...defaultProps} players={[...players]} />);
 
@@ -379,5 +381,24 @@ describe('HandCalculatorModal component', () => {
 
     await user.selectOptions(picker, 'p1');
     expect(screen.getByLabelText(t.scoring.customModifier)).toHaveValue('-15');
+  });
+
+  it('names the counter buttons in the chosen language', async () => {
+    const user = userEvent.setup();
+    render(<HandCalculatorModal {...defaultProps} language="de" />);
+
+    await user.click(
+      screen.getByRole('button', { name: 'Anzahl erhöhen: Zahlenkarte 5' })
+    );
+    expect(
+      screen.getByRole('button', { name: 'Anzahl verringern: Zahlenkarte 5' })
+    ).toBeEnabled();
+    expect(
+      screen.getByRole('button', { name: 'Anzahl erhöhen: Curse (13 Pkt)' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Skip, Gift, Thief, Exchange usw. (+7 Pkt)')
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\bpts\b/)).not.toBeInTheDocument();
   });
 });

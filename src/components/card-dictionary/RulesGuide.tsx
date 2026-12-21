@@ -46,7 +46,7 @@ const PresetGroup: React.FC<PresetGroupProps> = ({
         {columns.map(({ value, label }) => (
           <div key={label} className="card-tile p-2.5">
             <div className="score-number text-base text-amber-600 dark:text-amber-400">
-              {value} pts
+              {value} {t.scoreboard.pts}
             </div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
               {label}
@@ -141,6 +141,7 @@ const TimingCard: React.FC<TimingCardProps> = ({
 
 /** Short, localized summary of the official rules (Rules tab). */
 export const RulesGuide: React.FC<RulesGuideProps> = ({ language }) => {
+  const t = TRANSLATIONS[language];
   const { goal, preparation, turns, points, blackCards, powerCards } =
     RULES_GUIDE;
   const l = (map: Record<Language, string>) => map[language];
@@ -210,35 +211,35 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ language }) => {
       >
         <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-3">
           <PointTile
-            points="1 – 10 pts"
+            points={`1 – 10 ${t.scoreboard.pts}`}
             pointsClass="text-neutral-900 dark:text-white"
             description={l(points.numberCards)}
           />
           <PointTile
-            points={`${CARD_POINTS.SPECIAL} pts`}
+            points={`${CARD_POINTS.SPECIAL} ${t.scoreboard.pts}`}
             pointsClass="text-purple-600 dark:text-purple-400"
             description={l(points.specialCards)}
           />
           <PointTile
-            points={`${CARD_POINTS.CURSE} pts`}
+            points={`${CARD_POINTS.CURSE} ${t.scoreboard.pts}`}
             pointsClass="text-indigo-500"
             cardName="Curse"
             description={l(points.curse)}
           />
           <PointTile
-            points={`${CARD_POINTS.THE_END} pts`}
+            points={`${CARD_POINTS.THE_END} ${t.scoreboard.pts}`}
             pointsClass="text-red-500"
             cardName="The End"
             description={l(points.theEnd)}
           />
           <PointTile
-            points={`${CARD_POINTS.MIMICRY} pts`}
+            points={`${CARD_POINTS.MIMICRY} ${t.scoreboard.pts}`}
             pointsClass="text-teal-500"
             cardName="Mimicry"
             description={l(points.mimicry)}
           />
           <PointTile
-            points={`${CARD_POINTS.FUCK_YOU} pts!`}
+            points={`${CARD_POINTS.FUCK_YOU} ${t.scoreboard.pts}!`}
             pointsClass="text-red-600 dark:text-red-400"
             cardName="Fuck You"
             description={l(points.fuckYou)}

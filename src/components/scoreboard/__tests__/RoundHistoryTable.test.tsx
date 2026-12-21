@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RoundHistoryTable } from '../RoundHistoryTable';
+import { RoundHistoryTable } from '@/components/scoreboard/RoundHistoryTable';
 import { Player, RoundEntry, HandScore } from '@/types/game';
 import { DEFAULT_HAND_SCORE } from '@/utils/scoring';
 
@@ -257,5 +257,72 @@ describe('RoundHistoryTable component', () => {
 
     await user.click(editSeppukuBtn);
     expect(onEditSeppuku).toHaveBeenCalledWith('seppuku-event-1');
+  });
+
+  it('describes events in the chosen language, whatever the saved note says', () => {
+    const event = (
+      eventType: RoundEntry['eventType'],
+      notes: string,
+      eventMetadata: RoundEntry['eventMetadata']
+    ): RoundEntry => ({
+      id: `event-${eventType}`,
+      roundNumber: 1,
+      timestamp: 1000,
+      isEvent: true,
+      eventType,
+      notes,
+      eventMetadata,
+      scores: { p2: { isWinner: false, totalPoints: 31 } as HandScore },
+    });
+    render(
+      <RoundHistoryTable
+        {...defaultProps}
+        language="de"
+        rounds={[
+          event('seppuku', 'Seppuku: Point adjustments applied', undefined),
+          event('late-joiner', 'Late Joiner: Bob joined', {
+            playerId: 'p2',
+            playerName: 'Bob',
+            startingScore: 31,
+            highestScoreBefore: 30,
+          }),
+          event('identity-theft', 'Identity Theft: swapped', {
+            lowPlayerId: 'p1',
+            highPlayerId: 'p2',
+            lowPlayerName: 'Alice',
+            highPlayerName: 'Bob',
+            lowScoreBefore: 5,
+            highScoreBefore: 30,
+          }),
+        ]}
+      />
+    );
+
+    expect(screen.getByText('Punkte angepasst')).toBeInTheDocument();
+    expect(screen.getByText('Bob startet mit 31 Pkt')).toBeInTheDocument();
+    expect(
+      screen.getByText('Alice (5 Pkt) ⇄ Bob (30 Pkt)')
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\bpts\b/)).not.toBeInTheDocument();
+  });
+
+  it('falls back to the saved note when an event has no details', () => {
+    render(
+      <RoundHistoryTable
+        {...defaultProps}
+        rounds={[
+          {
+            id: 'event-late-joiner',
+            roundNumber: 1,
+            timestamp: 1000,
+            isEvent: true,
+            eventType: 'late-joiner',
+            notes: 'Late Joiner: Bob joined',
+            scores: { p2: { isWinner: false, totalPoints: 31 } as HandScore },
+          },
+        ]}
+      />
+    );
+    expect(screen.getByText('Late Joiner: Bob joined')).toBeInTheDocument();
   });
 });

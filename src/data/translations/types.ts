@@ -21,6 +21,8 @@ export interface TranslationStrings {
     showMore: string;
     showLess: string;
     playersInDanger: string;
+    moreInfo: string;
+    closeInfo: string;
   };
   nav: {
     scoreboard: string;
@@ -66,6 +68,11 @@ export interface TranslationStrings {
     roundLimit: string;
     roundLimitUnlimited: string;
     roundLimitRounds: string;
+    colorTaken: string;
+    minPlayersRequired: string;
+    removePlayer: string;
+    playerRange: string;
+    slotsLeft: string;
   };
   scoreboard: {
     lowestScoreLeads: string;
@@ -150,6 +157,10 @@ export interface TranslationStrings {
     roundDeletedSuccess: string;
     undo: string;
     undoSuccess: string;
+    increaseCard: string;
+    decreaseCard: string;
+    numberCardName: string;
+    standardSpecialsHint: string;
   };
   rulecards: {
     title: string;
@@ -232,6 +243,9 @@ export interface TranslationStrings {
     fullDisclaimer: string;
     visitRulefactory: string;
     unofficialNotice: string;
+    publisherDesc: string;
+    publisher: string;
+    aboutProject: string;
   };
   gameOver: {
     title: string;
@@ -283,5 +297,7 @@ export interface TranslationStrings {
     seppukuBadgeNoRisk: string;
     editSeppukuTooltip: string;
     lateJoiner: string;
+    seppukuDetail: string;
+    lateJoinerDetail: string;
   };
 }
