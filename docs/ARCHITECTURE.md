@@ -238,6 +238,7 @@ It is used when loading from storage, importing a JSON backup and restoring an u
 `vite-plugin-pwa` generates `sw.js` at build time:
 
 - precaches the app shell, icons and **all rulebook PDFs** (~4.8 MB), so the complete app works offline after the first visit;
+- page visits get the app from the cache, except `/rules/` and `third-party-licenses.md` (needs a connection), which open as files;
 - `registerType: 'autoUpdate'` — new deployments activate automatically on the next load;
 - the hand-written [`public/site.webmanifest`](../public/site.webmanifest) is kept as the manifest (relative URLs, so it works on any base path).
 

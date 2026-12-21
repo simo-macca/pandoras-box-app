@@ -97,7 +97,10 @@ export default defineConfig(({ mode }) => {
           // The largest rulebook PDF is ~1.4 MB.
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           navigateFallback: 'index.html',
-          navigateFallbackDenylist: [/\/rules\//],
+          navigateFallbackDenylist: [
+            /\/rules\//,
+            /\/third-party-licenses\.md$/,
+          ],
           cleanupOutdatedCaches: true,
         },
       }),
