@@ -18,6 +18,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `npm run test:coverage` reports how much of `src/` the tests cover (`@vitest/coverage-v8`, no minimum); Vitest 5.1.2.
 - App code is checked with `noUncheckedIndexedAccess`; `tsconfig.json` is split into an app and a test project, and `npm run type-check` runs `tsc -b`.
 - Dialogs and the game-over rule no longer set state in effects (ESLint `set-state-in-effect` is on).
+- React 19 (from 18.3), with its type packages; no code changes were needed.
 - Agent rules for TypeScript code and tooling (`.claude/rules/typescript.md`, `typescript-practice.md`).
 
 ### Fixed
