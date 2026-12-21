@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: React 19 (user)
+
+- `react` and `react-dom` 19.3, `@types/react*` 19, from 18.3; no code changes. `React.FC` stays the component convention.
+
 ## 2026-12-22: no state set in effects (user)
 
 - `react-hooks/set-state-in-effect` is on. The game-over flags are set by `withGameOverRule()` inside every state change; the dialogs with their own state (calculator, setup, Seppuku, settings) mount only while open. The calculator still opens on the last selected player.
