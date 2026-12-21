@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `.gitignore` ignores `personal/` (personal notes and guides).
 - Event entries (Identity Theft, Seppuku, late joiner) have exact types, and their details are validated when a saved match, a backup or an undo snapshot is loaded. ESLint rejects `any`.
 - ESLint uses type information (`recommendedTypeChecked`), which also finds forgotten promises and unchecked parsed JSON.
+- `npm run test:coverage` reports how much of `src/` the tests cover (`@vitest/coverage-v8`, no minimum); Vitest 5.1.2.
 
 ### Fixed
 

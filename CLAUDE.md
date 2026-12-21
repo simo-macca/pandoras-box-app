@@ -15,6 +15,7 @@ Offline score-keeper PWA for the card game Frantic / Pandora's Box (Rulefactory)
 - Key scripts:
   - `npm run build`: `tsc -b && vite build`
   - `npm run test`: `vitest run`
+  - `npm run test:coverage`: the tests plus a coverage report (no minimum); only when asked
   - `npm run validate`: type-check + lint + lint:md + format:check + test
   - `npm run validate:full`: `validate` + build; the single step CI runs
   - Read-only checks: `npm run lint`, `npm run lint:md`, `npm run type-check`, `npm run format:check`

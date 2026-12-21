@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: coverage as a report, not a gate (user)
+
+- `npm run test:coverage` (`@vitest/coverage-v8`), no minimum, not part of `validate`. First run: 68.5 % of statements; `src/components/layout/`, `App.tsx` and `GameOverModal` had no tests.
+
 ## 2026-12-22: type-aware linting (user)
 
 - ESLint uses `recommendedTypeChecked` with `projectService`; `no-explicit-any` is on again. Two rules are off in `__tests__/`: `no-unnecessary-type-assertion` (102 existing `!`) and `no-unsafe-assignment` (Vitest matchers are typed `any`).

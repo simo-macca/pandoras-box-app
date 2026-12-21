@@ -65,6 +65,7 @@ The service worker is only generated for production builds. To test offline beha
 | `npm run preview`       | Serve `dist/` locally (`http://localhost:4173/`).                    |
 | `npm run test`          | Run all tests once (Vitest).                                         |
 | `npm run test:watch`    | Run tests in watch mode.                                             |
+| `npm run test:coverage` | Run all tests once and report how much of `src/` they cover.         |
 | `npm run lint`          | ESLint: type-aware TypeScript rules and React Hooks rules.           |
 | `npm run lint:md`       | Lint Markdown files with markdownlint-cli2.                          |
 | `npm run type-check`    | TypeScript check without output (`tsc --noEmit`).                    |
@@ -87,6 +88,8 @@ npm run test:watch                                 # watch mode
 npx vitest run src/utils/__tests__/scoring.test.ts # one file
 npx vitest run -t "calculateHandPoints"            # by test name
 ```
+
+Coverage is a report, not a gate: no minimum is enforced. The HTML version is written to `coverage/` (git-ignored).
 
 | Folder                         | Covers                                                               |
 | :----------------------------- | :------------------------------------------------------------------- |
