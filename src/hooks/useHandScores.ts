@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   HandScore,
   Player,
@@ -61,8 +61,9 @@ export function getTableTimeBombMode(scores: ScoreMap): TableTimeBombMode {
 }
 
 interface UseHandScoresOptions {
-  isOpen: boolean;
   players: Player[];
+  /** Player being edited; an unknown id falls back to the first player. */
+  playerId: string;
   initialScores?: ScoreMap;
   /** Rule cards active for the round being scored. */
   activeRuleCardIds?: string[];
@@ -70,37 +71,28 @@ interface UseHandScoresOptions {
 
 /**
  * State of the end-of-round calculator: one hand per player plus the
- * table-wide events (Doomsday, Time Bomb) that affect every hand.
+ * table-wide events (Doomsday, Time Bomb) that affect every hand. The hands are
+ * read once, on mount: remount the calculator to start again.
  */
 export function useHandScores({
-  isOpen,
   players,
+  playerId,
   initialScores,
   activeRuleCardIds,
 }: UseHandScoresOptions) {
   const isDoubleSpecial = Boolean(
     activeRuleCardIds?.includes(DOUBLE_SPECIAL_RULE_CARD_ID)
   );
-  const [selectedPlayerId, setSelectedPlayerId] = useState<string>(
-    players[0]?.id ?? ''
+  const selectedPlayerId =
+    players.find((p) => p.id === playerId)?.id ?? players[0]?.id ?? '';
+  const [scores, setScores] = useState<ScoreMap>(() =>
+    Object.fromEntries(
+      players.map((p) => {
+        const base = initialScores?.[p.id] ?? DEFAULT_HAND_SCORE;
+        return [p.id, withTotal({ ...base, doubleSpecials: isDoubleSpecial })];
+      })
+    )
   );
-  const [scores, setScores] = useState<ScoreMap>({});
-
-  // (Re)initialise every time the calculator opens.
-  useEffect(() => {
-    if (!isOpen) return;
-
-    setSelectedPlayerId((prev) =>
-      players.some((p) => p.id === prev) ? prev : (players[0]?.id ?? prev)
-    );
-
-    const initial: ScoreMap = {};
-    players.forEach((p) => {
-      const base = initialScores?.[p.id] ?? { ...DEFAULT_HAND_SCORE };
-      initial[p.id] = withTotal({ ...base, doubleSpecials: isDoubleSpecial });
-    });
-    setScores(initial);
-  }, [isOpen, players, initialScores, isDoubleSpecial]);
 
   const currentScore = scores[selectedPlayerId] ?? emptyHand();
   const isTableDoomsday = Object.values(scores).some((s) => s.isDoomsday);
@@ -202,7 +194,6 @@ export function useHandScores({
   return {
     scores,
     selectedPlayerId,
-    setSelectedPlayerId,
     currentScore,
     isDoubleSpecial,
     isTableDoomsday,

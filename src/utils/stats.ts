@@ -137,3 +137,14 @@ export function getGameOverUpdate(
   }
   return null;
 }
+
+/** Returns `state` with the game-over flags brought up to date. */
+export function withGameOverRule(state: GameState): GameState {
+  const stats = calculatePlayerStats(
+    state.players,
+    state.rounds,
+    state.config.targetScore
+  );
+  const update = getGameOverUpdate(state, stats);
+  return update ? { ...state, ...update } : state;
+}

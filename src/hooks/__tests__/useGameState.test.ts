@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useGameState } from '../useGameState';
+import { useGameState } from '@/hooks/useGameState';
 import { DEFAULT_HAND_SCORE } from '@/utils/scoring';
+import { soundEffects } from '@/utils/sound';
 import {
   HandScore,
   Player,
@@ -868,5 +869,67 @@ describe('useGameState – rules regressions', () => {
       );
     });
     expect(ok).toBe(false);
+  });
+
+  it('plays the fanfare once when the match ends, not when it is loaded', () => {
+    const playWinner = vi
+      .spyOn(soundEffects, 'playWinner')
+      .mockImplementation(() => {});
+    const { result, unmount } = renderHook(() => useGameState());
+    const [p1, p2] = result.current.gameState.players;
+    act(() => {
+      result.current.addRound({
+        [p1.id]: { isWinner: true, totalPoints: 0 },
+        [p2.id]: { isWinner: false, totalPoints: 500 },
+      });
+    });
+    expect(result.current.gameState.isGameOver).toBe(true);
+    expect(result.current.gameState.winnerId).toBe(p1.id);
+    expect(playWinner).toHaveBeenCalledTimes(1);
+
+    const finished = result.current.gameState;
+    act(() => result.current.continueGame());
+    expect(result.current.gameState.isGameOver).toBe(false);
+    act(() => result.current.concludeGame());
+    expect(result.current.gameState.isGameOver).toBe(true);
+    expect(playWinner).toHaveBeenCalledTimes(2);
+
+    act(() => result.current.undoLastRound());
+    expect(result.current.gameState.isGameOver).toBe(false);
+    act(() => result.current.restoreGameState(finished));
+    expect(result.current.gameState.isGameOver).toBe(true);
+    unmount();
+    renderHook(() => useGameState());
+    expect(playWinner).toHaveBeenCalledTimes(2);
+    playWinner.mockRestore();
+  });
+
+  it('still plays the fanfare after importing a match wrongly marked as over', () => {
+    const playWinner = vi
+      .spyOn(soundEffects, 'playWinner')
+      .mockImplementation(() => {});
+    const { result } = renderHook(() => useGameState());
+    const [p1, p2] = result.current.gameState.players;
+    const round = (points: number): Record<string, HandScore> => ({
+      [p1.id]: { isWinner: true, totalPoints: 0 },
+      [p2.id]: { isWinner: false, totalPoints: points },
+    });
+    const { targetScore } = result.current.gameState.config;
+    // Older versions ended the match exactly on the limit.
+    const backup = {
+      ...result.current.gameState,
+      isGameOver: true,
+      rounds: [{ roundNumber: 1, timestamp: 1, scores: round(targetScore) }],
+    };
+    act(() => {
+      result.current.importGameState(JSON.stringify(backup));
+    });
+    expect(result.current.gameState.isGameOver).toBe(false);
+    expect(playWinner).not.toHaveBeenCalled();
+
+    act(() => result.current.addRound(round(5)));
+    expect(result.current.gameState.isGameOver).toBe(true);
+    expect(playWinner).toHaveBeenCalledTimes(1);
+    playWinner.mockRestore();
   });
 });

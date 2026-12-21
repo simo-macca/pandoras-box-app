@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Check, Calculator } from 'lucide-react';
 import { Player, HandScore, Language } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
@@ -28,9 +28,38 @@ interface HandCalculatorModalProps {
   activeRuleCardIds?: string[];
 }
 
+interface HandCalculatorDialogProps extends HandCalculatorModalProps {
+  playerId: string;
+  onSelectPlayer: (playerId: string) => void;
+}
+
 /** End-of-round calculator: enter every player's remaining hand cards. */
-export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = ({
-  isOpen,
+export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = (
+  props
+) => {
+  const { isOpen, players, initialScores, activeRuleCardIds } = props;
+  // Kept here so that the next opening starts with the same player.
+  const [playerId, setPlayerId] = useState(players[0]?.id ?? '');
+
+  if (!isOpen || players.length === 0) return null;
+  // Mounted only while open, so every opening starts from fresh hands. The key
+  // does the same when the data behind them changes meanwhile (undo toast).
+  const key = JSON.stringify([
+    players.map((p) => p.id),
+    initialScores,
+    activeRuleCardIds,
+  ]);
+  return (
+    <HandCalculatorDialog
+      key={key}
+      {...props}
+      playerId={playerId}
+      onSelectPlayer={setPlayerId}
+    />
+  );
+};
+
+const HandCalculatorDialog: React.FC<HandCalculatorDialogProps> = ({
   onClose,
   players,
   playerStats,
@@ -40,12 +69,13 @@ export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = ({
   initialScores,
   isEditing = false,
   activeRuleCardIds,
+  playerId,
+  onSelectPlayer,
 }) => {
   const t = TRANSLATIONS[language];
   const {
     scores,
     selectedPlayerId,
-    setSelectedPlayerId,
     currentScore,
     isDoubleSpecial,
     isTableDoomsday,
@@ -55,13 +85,13 @@ export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = ({
     toggleDoomsday,
     setTableTimeBomb,
     resetCurrentPlayer,
-  } = useHandScores({ isOpen, players, initialScores, activeRuleCardIds });
+  } = useHandScores({ players, playerId, initialScores, activeRuleCardIds });
 
-  useModalA11y(isOpen, onClose);
+  useModalA11y(true, onClose);
 
   const activePlayer =
     players.find((p) => p.id === selectedPlayerId) ?? players[0];
-  if (!isOpen || !activePlayer) return null;
+  if (!activePlayer) return null;
 
   const handLocked = currentScore.isWinner || Boolean(currentScore.isDoomsday);
 
@@ -88,7 +118,7 @@ export const HandCalculatorModal: React.FC<HandCalculatorModalProps> = ({
           players={players}
           playerStats={playerStats}
           selectedPlayerId={selectedPlayerId}
-          onSelectPlayer={setSelectedPlayerId}
+          onSelectPlayer={onSelectPlayer}
           language={language}
         />
       }

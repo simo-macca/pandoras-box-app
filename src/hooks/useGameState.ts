@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
   Player,
   RoundEntry,
@@ -13,8 +13,8 @@ import { APP_VERSION } from '@/data/appInfo';
 import {
   calculatePlayerStats,
   countPlayedRounds,
-  getGameOverUpdate,
   PlayerStats,
+  withGameOverRule,
 } from '@/utils/stats';
 import {
   buildSeppukuResult,
@@ -48,12 +48,36 @@ function normalizeConfig(config: GameConfig): GameConfig {
 }
 
 export function useGameState() {
-  const [gameState, setGameState] = useState<GameState>(() =>
-    loadSavedGameState()
+  const [gameState, setRawGameState] = useState<GameState>(() =>
+    withGameOverRule(loadSavedGameState())
   );
   const [language, setLanguageState] = useState<Language>(() =>
     loadSavedLanguage()
   );
+
+  // Every change goes through the game-over rule, so the flags always match the
+  // history and the configuration.
+  const setGameState = useCallback(
+    (update: (prev: GameState) => GameState) =>
+      setRawGameState((prev) => withGameOverRule(update(prev))),
+    []
+  );
+
+  // Fanfare when the match ends; not when a finished match is loaded.
+  const wasGameOver = useRef(gameState.isGameOver);
+  useEffect(() => {
+    if (gameState.isGameOver && !wasGameOver.current) {
+      soundEffects.playWinner();
+    }
+    wasGameOver.current = gameState.isGameOver;
+  }, [gameState.isGameOver]);
+
+  /** Replaces the whole match (undo, import) without playing the fanfare. */
+  const loadGameState = useCallback((state: GameState) => {
+    const next = withGameOverRule(state);
+    wasGameOver.current = next.isGameOver;
+    setRawGameState(next);
+  }, []);
 
   // Persist every change.
   useEffect(() => {
@@ -76,14 +100,6 @@ export function useGameState() {
     [gameState.players, gameState.rounds, gameState.config.targetScore]
   );
 
-  // Keep the game-over flags in sync with the history and configuration.
-  useEffect(() => {
-    const update = getGameOverUpdate(gameState, playerStats);
-    if (!update) return;
-    if (update.isGameOver) soundEffects.playWinner();
-    setGameState((prev) => ({ ...prev, ...update }));
-  }, [gameState, playerStats]);
-
   const addRound = useCallback(
     (scores: Record<string, HandScore>, notes?: string) => {
       soundEffects.playChime(false);
@@ -102,7 +118,7 @@ export function useGameState() {
         return { ...prev, rounds: [...prev.rounds, newRound] };
       });
     },
-    []
+    [setGameState]
   );
 
   const editRound = useCallback(
@@ -121,18 +137,23 @@ export function useGameState() {
         ),
       }));
     },
-    []
+    [setGameState]
   );
 
-  const deleteRound = useCallback((roundNumber: number, entryId?: string) => {
-    soundEffects.playClick();
-    setGameState((prev) => {
-      const remaining = prev.rounds.filter((r) =>
-        entryId ? r.id !== entryId : r.roundNumber !== roundNumber || r.isEvent
-      );
-      return { ...prev, rounds: renumberRounds(remaining) };
-    });
-  }, []);
+  const deleteRound = useCallback(
+    (roundNumber: number, entryId?: string) => {
+      soundEffects.playClick();
+      setGameState((prev) => {
+        const remaining = prev.rounds.filter((r) =>
+          entryId
+            ? r.id !== entryId
+            : r.roundNumber !== roundNumber || r.isEvent
+        );
+        return { ...prev, rounds: renumberRounds(remaining) };
+      });
+    },
+    [setGameState]
+  );
 
   /**
    * Applies Identity Theft and returns the swapped pair, or `null` when all
@@ -150,7 +171,7 @@ export function useGameState() {
     soundEffects.playClick();
     setGameState((prev) => ({ ...prev, rounds: [...prev.rounds, entry] }));
     return pair;
-  }, [gameState.players, gameState.rounds]);
+  }, [gameState.players, gameState.rounds, setGameState]);
 
   const applySeppuku = useCallback(
     (
@@ -186,7 +207,7 @@ export function useGameState() {
       });
       return true;
     },
-    [gameState.players]
+    [gameState.players, setGameState]
   );
 
   const undoLastRound = useCallback(() => {
@@ -196,12 +217,15 @@ export function useGameState() {
         ? prev
         : { ...prev, rounds: prev.rounds.slice(0, -1) }
     );
-  }, []);
+  }, [setGameState]);
 
-  const setActiveRuleCardIds = useCallback((ids: string[]) => {
-    soundEffects.playClick();
-    setGameState((prev) => ({ ...prev, activeRuleCardIds: ids }));
-  }, []);
+  const setActiveRuleCardIds = useCallback(
+    (ids: string[]) => {
+      soundEffects.playClick();
+      setGameState((prev) => ({ ...prev, activeRuleCardIds: ids }));
+    },
+    [setGameState]
+  );
 
   const startNewGame = useCallback(
     (players?: Player[], config?: GameConfig) => {
@@ -217,7 +241,7 @@ export function useGameState() {
         isContinued: false,
       }));
     },
-    []
+    [setGameState]
   );
 
   const updateGameSetup = useCallback(
@@ -239,19 +263,22 @@ export function useGameState() {
         };
       });
     },
-    []
+    [setGameState]
   );
 
   /** Restores an undo snapshot. Invalid snapshots are ignored. */
-  const restoreGameState = useCallback((stateToRestore: GameState) => {
-    const safeState = sanitizeGameState(stateToRestore);
-    if (!safeState) {
-      console.warn('Undo snapshot is invalid; it was not restored.');
-      return;
-    }
-    soundEffects.playClick();
-    setGameState(safeState);
-  }, []);
+  const restoreGameState = useCallback(
+    (stateToRestore: GameState) => {
+      const safeState = sanitizeGameState(stateToRestore);
+      if (!safeState) {
+        console.warn('Undo snapshot is invalid; it was not restored.');
+        return;
+      }
+      soundEffects.playClick();
+      loadGameState(safeState);
+    },
+    [loadGameState]
+  );
 
   const resetCurrentGame = useCallback(() => {
     soundEffects.playClick();
@@ -263,15 +290,14 @@ export function useGameState() {
       winnerId: null,
       isContinued: false,
     }));
-  }, []);
+  }, [setGameState]);
 
   const continueGame = useCallback(() => {
     soundEffects.playClick();
     setGameState((prev) => ({ ...prev, isGameOver: false, isContinued: true }));
-  }, []);
+  }, [setGameState]);
 
   const concludeGame = useCallback(() => {
-    soundEffects.playWinner();
     const winnerId = playerStats[0]?.id ?? null;
     setGameState((prev) => ({
       ...prev,
@@ -279,12 +305,12 @@ export function useGameState() {
       isContinued: false,
       winnerId,
     }));
-  }, [playerStats]);
+  }, [playerStats, setGameState]);
 
   const resetAllData = useCallback(() => {
     soundEffects.playClick();
-    setGameState(getInitialGameState());
-  }, []);
+    setGameState(() => getInitialGameState());
+  }, [setGameState]);
 
   const exportGameState = useCallback(
     (): string =>
@@ -300,21 +326,24 @@ export function useGameState() {
     [gameState]
   );
 
-  const importGameState = useCallback((jsonString: string): boolean => {
-    try {
-      const parsed: unknown = JSON.parse(jsonString);
-      const candidate = isRecord(parsed) ? parsed.gameState : undefined;
-      const stateToLoad = sanitizeGameState(candidate || parsed);
-      if (!stateToLoad) throw new Error('Invalid game state structure');
+  const importGameState = useCallback(
+    (jsonString: string): boolean => {
+      try {
+        const parsed: unknown = JSON.parse(jsonString);
+        const candidate = isRecord(parsed) ? parsed.gameState : undefined;
+        const stateToLoad = sanitizeGameState(candidate || parsed);
+        if (!stateToLoad) throw new Error('Invalid game state structure');
 
-      setGameState(stateToLoad);
-      soundEffects.playClick();
-      return true;
-    } catch (err) {
-      console.error('Failed to import game state:', err);
-      return false;
-    }
-  }, []);
+        loadGameState(stateToLoad);
+        soundEffects.playClick();
+        return true;
+      } catch (err) {
+        console.error('Failed to import game state:', err);
+        return false;
+      }
+    },
+    [loadGameState]
+  );
 
   const canApplyIdentityTheft = useMemo(() => {
     if (gameState.isGameOver && !gameState.isContinued) return false;

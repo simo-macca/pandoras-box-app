@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { GameSetupModal } from '../GameSetupModal';
+import { GameSetupModal } from '@/components/setup/GameSetupModal';
 import { Player, GameConfig } from '@/types/game';
 import toast from 'react-hot-toast';
 
@@ -206,6 +206,44 @@ describe('GameSetupModal component', () => {
     expect(onSaveAndStart).toHaveBeenCalledWith(
       expect.any(Array),
       expect.objectContaining({ roundLimit: 10 }),
+      false
+    );
+  });
+
+  it('drops unsaved changes when it is closed and opened again', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<GameSetupModal {...defaultProps} />);
+    await user.type(screen.getByDisplayValue('Alice'), 'X');
+    expect(screen.getByDisplayValue('AliceX')).toBeInTheDocument();
+
+    rerender(<GameSetupModal {...defaultProps} isOpen={false} />);
+    rerender(<GameSetupModal {...defaultProps} />);
+
+    expect(screen.getByDisplayValue('Alice')).toBeInTheDocument();
+  });
+
+  it('gives players with a taken or unavailable colour a free one', async () => {
+    const user = userEvent.setup();
+    const onSaveAndStart = vi.fn();
+    render(
+      <GameSetupModal
+        {...defaultProps}
+        onSaveAndStart={onSaveAndStart}
+        currentPlayers={[
+          { id: 'p1', name: 'Alice', color: 'red' },
+          { id: 'p2', name: 'Bob', color: 'red' },
+          { id: 'p3', name: 'Charlie', color: 'white' },
+        ]}
+      />
+    );
+    await user.click(screen.getByRole('button', { name: /start match/i }));
+    expect(onSaveAndStart).toHaveBeenCalledWith(
+      [
+        { id: 'p1', name: 'Alice', color: 'red' },
+        { id: 'p2', name: 'Bob', color: 'blue' },
+        { id: 'p3', name: 'Charlie', color: 'green' },
+      ],
+      expect.anything(),
       false
     );
   });

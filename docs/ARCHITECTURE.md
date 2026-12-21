@@ -160,7 +160,7 @@ interface GameState {
 
 - **Rounds and events share one list.** A `RoundEntry` with `isEvent: true` (Identity Theft, Seppuku, late joiner) stores the point deltas it applied and does **not** count as a round. Its `roundNumber` is the number of completed rounds before it; deleting a round renumbers rounds and re-anchors events.
 - **Actions**: `addRound`, `editRound`, `deleteRound`, `undoLastRound`, `applyIdentityTheft`, `applySeppuku`, `setActiveRuleCardIds`, `startNewGame`, `updateGameSetup` (handles late joiners), `resetCurrentGame`, `continueGame`, `concludeGame`, `resetAllData`, `exportGameState`, `importGameState`, `restoreGameState`.
-- **Game-over lifecycle**: an effect applies `getGameOverUpdate()` (a pure function in `stats.ts`). The match ends when a player **exceeds** the limit (`isOverScoreLimit`) or the optional round limit is reached; the lowest score is the winner. `continueGame` suppresses the automatic end until `concludeGame`.
+- **Game-over lifecycle**: every state change goes through `withGameOverRule()` (a pure function in `stats.ts`), so the flags always match the history and the limits. The match ends when a player **exceeds** the limit (`isOverScoreLimit`) or the optional round limit is reached; the lowest score is the winner. `continueGame` suppresses the automatic end until `concludeGame`.
 - **Events** are built by pure functions in `utils/events.ts`; the hook only appends or replaces entries. `applyIdentityTheft()` returns the swapped pair (or `null`), so the UI can name both players in the toast.
 - **Auto-save**: every state change is written to storage.
 - **Undo**: `App.tsx` wraps each action in `withUndo()`, which hands a deep copy of the previous state to `useUndoToast`; _Undo_ restores it through `restoreGameState`, which ignores snapshots that fail `sanitizeGameState()`.
@@ -204,7 +204,7 @@ export function calculateHandPoints(hand): number;
 
 Order of evaluation: Doomsday (50) or winner (0, −10 if Time Bomb defused) or card points (special cards ×2 when the _Double Special_ rule card is active, then Time Bomb ×2 if exploded or +10 if defused) → free adjustment, which is **always** applied (also on Doomsday, e.g. for Lucky Bastard). Results may be negative.
 
-**[`src/utils/stats.ts`](../src/utils/stats.ts)** — derived standings: totals, rounds won, rank (ascending), leader, danger zone (`DANGER_THRESHOLD_RATIO = 0.8`, house rule), progress and points remaining. `isOverScoreLimit(score, limit)` encodes the official end condition (`score > limit`); `countPlayedRounds`, `isRoundLimitReached` and `getGameOverUpdate` drive the game-over lifecycle.
+**[`src/utils/stats.ts`](../src/utils/stats.ts)** — derived standings: totals, rounds won, rank (ascending), leader, danger zone (`DANGER_THRESHOLD_RATIO = 0.8`, house rule), progress and points remaining. `isOverScoreLimit(score, limit)` encodes the official end condition (`score > limit`); `countPlayedRounds`, `isRoundLimitReached`, `getGameOverUpdate` and `withGameOverRule` drive the game-over lifecycle.
 
 **[`src/utils/events.ts`](../src/utils/events.ts)** — Identity Theft (`findIdentityTheftPair`, ties go to the first player in seating order), Seppuku (`buildSeppukuResult`), late joiners (house rule), `renumberRounds` and `getSeppukuChoices`.
 
@@ -249,7 +249,7 @@ Netlify serves `sw.js` with `Cache-Control: no-cache` so updates are picked up p
 
 - Components are typed `React.FC<Props>` with a props interface at the top of the file.
 - Styling uses Tailwind utilities plus a small set of component classes defined in `src/index.css` (`card`, `btn` + `btn-primary` / `btn-secondary` / `btn-ghost` / `btn-magic` / …, `segmented`, `option`, `input`, `modal-*`, `callout-*`, `progress-*`, `eyebrow`, `section-title`) and design tokens (brand-tinted neutrals, radii, shadows). Reuse them before writing long utility strings. Dialogs render through `components/common/Modal`. Dark mode uses the `dark` class on `<html>`, set by an inline script in `index.html` before first paint and kept in sync by `useTheme`.
-- Dialogs are controlled (`isOpen`, `onClose`), expose `role="dialog"` and `aria-modal`, and close on Esc.
+- Dialogs are controlled (`isOpen`, `onClose`) and mounted only while open, so each opening starts from fresh state without a resetting effect (the calculator only remembers the selected player). They expose `role="dialog"` and `aria-modal`, and close on Esc.
 - Asset URLs use `import.meta.env.BASE_URL`, so the app works at a domain root (Netlify) or under a sub-path (GitHub Pages).
 - Animations respect `prefers-reduced-motion`.
 

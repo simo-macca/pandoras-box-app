@@ -8,7 +8,8 @@ paths:
 
 # State & Domain Logic Guidelines
 
-- **Separation**: Custom hooks (`use*.ts`) manage React state & lifecycle; domain utils (`scoring.ts`, `stats.ts`, `events.ts`, `cardSearch.ts`) must remain pure functions without React imports. Hooks call the pure builders (e.g. `createIdentityTheftEntry`, `getGameOverUpdate`) instead of re-implementing them.
+- **Separation**: Custom hooks (`use*.ts`) manage React state & lifecycle; domain utils (`scoring.ts`, `stats.ts`, `events.ts`, `cardSearch.ts`) must remain pure functions without React imports. Hooks call the pure builders (e.g. `createIdentityTheftEntry`, `withGameOverRule`) instead of re-implementing them.
+- **Effects**: Only for things outside React (storage, sound, DOM). Never set state synchronously in an effect (ESLint `react-hooks/set-state-in-effect`): calculate during render, or put the rule into the state change itself, like `withGameOverRule` in `useGameState`.
 - **Hook Conventions**: Prefix hooks with `use` and return typed state or action bundles.
 - **Domain Models**: Import shared game types (`Player`, `RoundEntry`, `GameState`) from `@/types/game`.
 - **Persistence & Audio**: Delegate storage calls to `src/utils/storage.ts` and sound playback to `src/utils/sound.ts`.
