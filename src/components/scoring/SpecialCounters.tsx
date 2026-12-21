@@ -142,7 +142,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.SPECIAL}
         tileClass="bg-purple-500/15 text-purple-700 dark:text-purple-300"
         title={t.scoring.standardSpecials}
-        subtitle={`Skip, Gift, Thief, Exchange, etc. (+${CARD_POINTS.SPECIAL} pts)`}
+        subtitle={`${t.scoring.standardSpecialsHint} (+${CARD_POINTS.SPECIAL} ${t.scoreboard.pts})`}
         count={specialCardsCount}
         onDecrement={() =>
           updateCounter('specialCardsCount', -1, specialCardsCount)
@@ -159,7 +159,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.CURSE}
         tileClass="bg-rose-500/15 text-rose-700 dark:text-rose-300"
         title={t.scoring.curseCard}
-        subtitle={`+${CARD_POINTS.CURSE} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.CURSE} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={curseCount}
         onDecrement={() => updateCounter('curseCount', -1, curseCount)}
         onIncrement={() =>
@@ -175,7 +175,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.THE_END}
         tileClass="bg-amber-500/15 text-amber-700 dark:text-amber-300"
         title={t.scoring.theEndCard}
-        subtitle={`+${CARD_POINTS.THE_END} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.THE_END} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={theEndCount}
         onDecrement={() => updateCounter('theEndCount', -1, theEndCount)}
         onIncrement={() =>
@@ -191,7 +191,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.FUCK_YOU}
         tileClass="bg-neutral-900 text-white dark:bg-white dark:text-neutral-950"
         title={t.scoring.fuckYouCard}
-        subtitle={`+${CARD_POINTS.FUCK_YOU} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.FUCK_YOU} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={fuckYouCount}
         onDecrement={() => updateCounter('fuckYouCount', -1, fuckYouCount)}
         onIncrement={() =>
@@ -207,7 +207,7 @@ export const SpecialCounters: React.FC<SpecialCountersProps> = ({
         points={CARD_POINTS.MIMICRY}
         tileClass="bg-blue-500/15 text-blue-700 dark:text-blue-300"
         title={t.scoring.mimicryCard}
-        subtitle={`+${CARD_POINTS.MIMICRY} pts · ${t.scoring.uniqueCardHint}`}
+        subtitle={`+${CARD_POINTS.MIMICRY} ${t.scoreboard.pts} · ${t.scoring.uniqueCardHint}`}
         count={mimicryCount}
         onDecrement={() => updateCounter('mimicryCount', -1, mimicryCount)}
         onIncrement={() =>

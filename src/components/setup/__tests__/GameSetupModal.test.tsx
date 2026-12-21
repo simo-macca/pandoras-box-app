@@ -265,4 +265,12 @@ describe('GameSetupModal component', () => {
     );
     expect(screen.getAllByTitle('Servono almeno 2 giocatori')).toHaveLength(2);
   });
+
+  it('translates the player range and the free places', () => {
+    render(<GameSetupModal {...defaultProps} language="fr" />);
+    expect(screen.getByText('Min. 2 — max. 8')).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Ajouter un Joueur (encore 5)' })
+    ).toBeInTheDocument();
+  });
 });

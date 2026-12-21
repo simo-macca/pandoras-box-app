@@ -18,13 +18,11 @@ type PresetLength = 'short' | 'medium' | 'long';
 // Official Rulefactory point limits (rulebook p. 4).
 const OFFICIAL_SCORE_PRESETS: ReadonlyArray<{
   score: number;
-  label: string;
   uses: ReadonlyArray<{ players: string; length: PresetLength }>;
 }> = [
-  { score: 113, label: '113 pts', uses: [{ players: '5–8', length: 'short' }] },
+  { score: 113, uses: [{ players: '5–8', length: 'short' }] },
   {
     score: 137,
-    label: '137 pts',
     uses: [
       { players: '2–4', length: 'short' },
       { players: '5–8', length: 'medium' },
@@ -32,13 +30,12 @@ const OFFICIAL_SCORE_PRESETS: ReadonlyArray<{
   },
   {
     score: 154,
-    label: '154 pts',
     uses: [
       { players: '2–4', length: 'medium' },
       { players: '5–8', length: 'long' },
     ],
   },
-  { score: 179, label: '179 pts', uses: [{ players: '2–4', length: 'long' }] },
+  { score: 179, uses: [{ players: '2–4', length: 'long' }] },
 ];
 
 export const ScoreLimitSelector: React.FC<ScoreLimitSelectorProps> = ({

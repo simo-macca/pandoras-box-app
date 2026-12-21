@@ -78,6 +78,8 @@ export const fr: TranslationStrings = {
     colorTaken: '{color} (déjà choisie)',
     minPlayersRequired: '2 joueurs minimum requis',
     removePlayer: 'Retirer le joueur',
+    playerRange: 'Min. 2 — max. 8',
+    slotsLeft: 'encore {count}',
   },
   scoreboard: {
     lowestScoreLeads: 'Le score le plus bas mène',
@@ -165,6 +167,7 @@ export const fr: TranslationStrings = {
     increaseCard: 'Augmenter le nombre : {card}',
     decreaseCard: 'Réduire le nombre : {card}',
     numberCardName: 'Carte Chiffre {number}',
+    standardSpecialsHint: 'Skip, Gift, Thief, Exchange, etc.',
   },
   rulecards: {
     title: "Cartes Règle Pandora's Box",
@@ -255,6 +258,11 @@ export const fr: TranslationStrings = {
       "Pandora's Box est un jeu créé et publié par Rulefactory. Ce site est un outil compagnon non officiel et non commercial, conçu uniquement pour le décompte des points et la consultation des règles. Il n'est ni affilié, ni approuvé, ni sponsorisé par Rulefactory. Toutes les marques, logos et contenus protégés par le droit d'auteur appartiennent à leurs propriétaires respectifs.",
     visitRulefactory: 'Site Officiel de Rulefactory',
     unofficialNotice: 'Outil Compagnon Non Officiel',
+    publisherDesc:
+      "Créateur original et éditeur de Frantic et de Pandora's Box.",
+    publisher: 'Éditeur',
+    aboutProject:
+      'Projet communautaire open source sous licence MIT. Créé pour les joueurs, il complète les parties autour de la table avec un calcul automatique des points et un rappel des règles.',
   },
   gameOver: {
     title: 'Partie Terminée !',
@@ -314,5 +322,7 @@ export const fr: TranslationStrings = {
     seppukuBadgeNoRisk: 'Sans Risque (+21)',
     editSeppukuTooltip: 'Modifier les choix Seppuku',
     lateJoiner: 'Arrivée en Cours',
+    seppukuDetail: 'Points ajustés',
+    lateJoinerDetail: '{player} commence avec {points}',
   },
 };

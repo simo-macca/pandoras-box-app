@@ -77,6 +77,8 @@ export const en: TranslationStrings = {
     colorTaken: '{color} (already picked)',
     minPlayersRequired: 'Minimum 2 players required',
     removePlayer: 'Remove player',
+    playerRange: 'Min 2 — Max 8',
+    slotsLeft: '{count} remaining',
   },
   scoreboard: {
     lowestScoreLeads: 'Lowest score is leading',
@@ -162,6 +164,7 @@ export const en: TranslationStrings = {
     increaseCard: 'Increase count: {card}',
     decreaseCard: 'Decrease count: {card}',
     numberCardName: 'number {number}',
+    standardSpecialsHint: 'Skip, Gift, Thief, Exchange, etc.',
   },
   rulecards: {
     title: "Pandora's Box Rule Cards",
@@ -251,6 +254,11 @@ export const en: TranslationStrings = {
       "Pandora's Box is a game created and published by Rulefactory. This website is an unofficial, non-commercial companion tool designed solely for scorekeeping and rule reference. It is not affiliated with, endorsed, or sponsored by Rulefactory. All trademarks, logos, and copyrighted materials belong to their respective owners.",
     visitRulefactory: 'Official Rulefactory Website',
     unofficialNotice: 'Unofficial Companion Tool',
+    publisherDesc:
+      "Original creator and publisher of Frantic and Pandora's Box.",
+    publisher: 'Publisher',
+    aboutProject:
+      'Open-source community project licensed under the MIT License. Created for players to enhance physical board game sessions with automated scoring and rule references.',
   },
   gameOver: {
     title: 'Game Over!',
@@ -309,5 +317,7 @@ export const en: TranslationStrings = {
     seppukuBadgeNoRisk: 'No Risk (+21)',
     editSeppukuTooltip: 'Edit Seppuku choices',
     lateJoiner: 'Late Joiner',
+    seppukuDetail: 'Point adjustments applied',
+    lateJoinerDetail: '{player} joined with {points}',
   },
 };

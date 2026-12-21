@@ -1,4 +1,6 @@
 import React from 'react';
+import { Language } from '@/types/game';
+import { TRANSLATIONS } from '@/data/translations';
 
 export type ScoreCellTone =
   'neutral' | 'winner' | 'emerald' | 'rose' | 'amber' | 'indigo';
@@ -33,6 +35,7 @@ const CELL_TONES: Record<ScoreCellTone, { cell: string; badge: string }> = {
 interface HistoryScoreCellProps {
   playerName: string;
   points: number;
+  language: Language;
   /** Show a leading "+" for positive values (event adjustments). */
   signed?: boolean;
   tone?: ScoreCellTone;
@@ -46,6 +49,7 @@ interface HistoryScoreCellProps {
 export const HistoryScoreCell: React.FC<HistoryScoreCellProps> = ({
   playerName,
   points,
+  language,
   signed = false,
   tone = 'neutral',
   badge,
@@ -68,7 +72,9 @@ export const HistoryScoreCell: React.FC<HistoryScoreCellProps> = ({
       <div className="mt-1 flex items-baseline justify-between">
         <span className="score-number text-lg whitespace-nowrap text-neutral-900 dark:text-white">
           {signed && points > 0 ? `+${points}` : points}{' '}
-          <span className="text-[11px] font-medium text-neutral-400">pts</span>
+          <span className="text-[11px] font-medium text-neutral-400">
+            {TRANSLATIONS[language].scoreboard.pts}
+          </span>
         </span>
         {markers}
       </div>

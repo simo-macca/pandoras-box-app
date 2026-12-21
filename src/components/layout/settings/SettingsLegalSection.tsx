@@ -32,11 +32,11 @@ export const SettingsLegalSection: React.FC<SettingsLegalSectionProps> = ({
               Rulefactory GmbH
             </h5>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              Original creator and publisher of Frantic and Pandora&apos;s Box.
+              {t.settings.publisherDesc}
             </p>
           </div>
           <span className="badge bg-neutral-200/80 text-neutral-600 dark:bg-white/10 dark:text-neutral-300">
-            Publisher
+            {t.settings.publisher}
           </span>
         </div>
 
@@ -57,9 +57,7 @@ export const SettingsLegalSection: React.FC<SettingsLegalSectionProps> = ({
           {t.settings.version.replace('{version}', APP_VERSION)}
         </h5>
         <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-          Open-source community project licensed under the MIT License. Created
-          for players to enhance physical board game sessions with automated
-          scoring and rule references.
+          {t.settings.aboutProject}
         </p>
       </section>
     </div>

@@ -41,7 +41,7 @@ export const PlayerConfig: React.FC<PlayerConfigProps> = ({
             {players.length}/8
           </span>
         </h3>
-        <span className="text-xs text-neutral-400">Min 2 — Max 8</span>
+        <span className="text-xs text-neutral-400">{t.setup.playerRange}</span>
       </div>
 
       <ol className="space-y-2">
@@ -142,7 +142,8 @@ export const PlayerConfig: React.FC<PlayerConfigProps> = ({
         >
           <Plus className="h-4 w-4" />
           <span>
-            {t.setup.addPlayer} ({8 - players.length} remaining)
+            {t.setup.addPlayer} (
+            {t.setup.slotsLeft.replace('{count}', String(8 - players.length))})
           </span>
         </button>
       )}

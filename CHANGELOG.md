@@ -26,6 +26,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Screen-reader labels and hover hints of the card counters, info buttons, Seppuku choices and player setup are translated in all four languages; some were always in English. The colour and remove buttons in the setup have labels, not only hover hints.
+- The remaining English texts are translated: the points unit everywhere, the player setup, the calculator's special-card hint, the legal page, and the event descriptions in the round history (also for matches already saved). Default player names stay “Player 1”, “Player 2” and so on.
 - German texts use the Swiss spelling (“ss”) everywhere.
 - Seppuku dialog: editing an entry no longer loses unsaved choices when the app renders again in the background.
 - Development dependencies: `npm audit fix` clears three advisories in `cross-spawn` (one critical, two high), a moderate one in `terser` and a low one in `minimatch`. The app's own dependencies had none. Four low-severity findings remain (`katex`, through `markdownlint-cli2`).

@@ -396,5 +396,9 @@ describe('HandCalculatorModal component', () => {
     expect(
       screen.getByRole('button', { name: 'Anzahl erhöhen: Curse (13 Pkt)' })
     ).toBeInTheDocument();
+    expect(
+      screen.getByText('Skip, Gift, Thief, Exchange usw. (+7 Pkt)')
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\bpts\b/)).not.toBeInTheDocument();
   });
 });

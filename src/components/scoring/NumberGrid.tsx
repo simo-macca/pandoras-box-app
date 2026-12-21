@@ -68,7 +68,7 @@ export const NumberGrid: React.FC<NumberGridProps> = ({
                 {num}
               </span>
               <span className="truncate text-[11px] font-medium text-neutral-400 tabular-nums">
-                {num * count} pts
+                {num * count} {t.scoreboard.pts}
               </span>
             </div>
 
