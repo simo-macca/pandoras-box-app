@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { SeppukuModal } from '../SeppukuModal';
+import { SeppukuModal } from '@/components/events/SeppukuModal';
 import { Player } from '@/types/game';
 
 describe('SeppukuModal component', () => {
@@ -117,5 +117,30 @@ describe('SeppukuModal component', () => {
       'event-seppuku-999'
     );
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it('keeps choices on a re-render and drops them on reopening', async () => {
+    const user = userEvent.setup();
+    const onApplySeppuku = vi.fn();
+    const props = { ...defaultProps, onApplySeppuku };
+    const initial = () => ({ p1: 'no_risk', p2: 'no_risk' }) as const;
+    const { rerender } = render(
+      <SeppukuModal {...props} initialChoices={initial()} />
+    );
+    await user.click(screen.getAllByRole('button', { name: /special/i })[0]);
+    rerender(<SeppukuModal {...props} initialChoices={initial()} />);
+    await user.click(screen.getByRole('button', { name: /apply/i }));
+    expect(onApplySeppuku).toHaveBeenLastCalledWith(
+      { p1: 'risk_special', p2: 'no_risk' },
+      undefined
+    );
+
+    rerender(<SeppukuModal {...props} isOpen={false} />);
+    rerender(<SeppukuModal {...props} />);
+    await user.click(screen.getByRole('button', { name: /apply/i }));
+    expect(onApplySeppuku).toHaveBeenLastCalledWith(
+      { p1: 'no_risk', p2: 'no_risk' },
+      undefined
+    );
   });
 });

@@ -10,6 +10,20 @@ All notable changes to this project are documented here. The format follows [Kee
 - Agent test rule: tests import the module under test via the `@/` alias as well.
 - `.gitignore` ignores the personal Claude Code files (`.claude/settings.local.json`, `CLAUDE.local.md`).
 - Agent release workflow as a Claude Code skill (`.claude/skills/release/SKILL.md`): CHANGELOG version section, `package.json` bump, `chore(release)` commit and `vX.Y.Z` tag.
+- New scripts `npm run validate:full` (all checks plus the build) and `npm run fix` (all auto-fixers); CI runs `validate:full` as one step instead of its own list of checks.
+- `README.md` is a short front page; details that were only there moved to `docs/`. Fixed a broken link and outdated file lists, import rule and release steps in `docs/`.
+- `.gitignore` ignores `personal/` (personal notes and guides).
+- Event entries (Identity Theft, Seppuku, late joiner) have exact types, and their details are validated when a saved match, a backup or an undo snapshot is loaded. ESLint rejects `any`.
+- ESLint uses type information (`recommendedTypeChecked`), which also finds forgotten promises and unchecked parsed JSON.
+- `npm run test:coverage` reports how much of `src/` the tests cover (`@vitest/coverage-v8`, no minimum); Vitest 5.1.2.
+- App code is checked with `noUncheckedIndexedAccess`; `tsconfig.json` is split into an app and a test project, and `npm run type-check` runs `tsc -b`.
+- Dialogs and the game-over rule no longer set state in effects (ESLint `set-state-in-effect` is on).
+- Agent rules for TypeScript code and tooling (`.claude/rules/typescript.md`, `typescript-practice.md`).
+
+### Fixed
+
+- Seppuku dialog: editing an entry no longer loses unsaved choices when the app renders again in the background.
+- Development dependencies: `npm audit fix` clears three advisories in `cross-spawn` (one critical, two high), a moderate one in `terser` and a low one in `minimatch`. The app's own dependencies had none. Four low-severity findings remain (`katex`, through `markdownlint-cli2`).
 
 ## [1.3.0] – 2026-11-16
 

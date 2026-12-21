@@ -132,6 +132,13 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       pool: 'vmThreads',
       setupFiles: ['./src/test/setup.ts'],
+      // Report only (`npm run test:coverage`); no minimum is enforced.
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'html'],
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/**/__tests__/**', 'src/test/**', 'src/**/*.d.ts'],
+      },
     },
   };
 });

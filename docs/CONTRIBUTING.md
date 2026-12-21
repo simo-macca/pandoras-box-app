@@ -28,7 +28,7 @@ Thank you for helping improve the app! This guide covers the workflow, coding st
    git checkout -b feat/short-description
    ```
 2. **Develop** with tests for every behaviour change.
-3. **Verify** with `npm run validate` (and `npm run build` for build-related changes).
+3. **Verify** with `npm run validate:full`, the same command CI runs.
 4. **Commit** using [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(scoring): …`, `feat(events): …`, `docs: …`.
 5. **Open a pull request** against `main` describing the problem, the change and how you tested it. CI must be green.
 
@@ -36,15 +36,15 @@ Thank you for helping improve the app! This guide covers the workflow, coding st
 
 ## Coding Standards
 
-- **TypeScript** — strict mode; type function signatures and hook return values; avoid `any`. Shared models live in [`src/types/`](../src/types/).
+- **TypeScript** — strict mode; type function signatures and hook return values; no `any` (ESLint rejects it). In app code an index or key lookup may be `undefined` (`noUncheckedIndexedAccess`): handle that case instead of adding `!`. Shared models live in [`src/types/`](../src/types/).
 - **Pure domain logic** — scoring belongs in [`src/utils/scoring.ts`](../src/utils/scoring.ts), standings and the game-over rule in [`src/utils/stats.ts`](../src/utils/stats.ts), score-changing events in [`src/utils/events.ts`](../src/utils/events.ts) — all without React imports.
 - **Rules fidelity** — any rule value must be backed by the official rulebook. Cite the page in a comment or test name. Mark non-official behaviour as a _house rule_ in the UI and in [GAME_RULES.md](GAME_RULES.md#app-specific-house-rules).
 - **Untrusted data** — anything read from storage or files goes through `sanitizeGameState()`.
 - **Localisation** — no hard-coded user-facing text in components and no `|| 'English fallback'`; add keys to [`src/data/translations/`](../src/data/translations/) in all four languages.
 - **Accessibility** — buttons need accessible names (`aria-label` for icon-only buttons); dialogs use `useModalA11y` plus `role="dialog"` / `aria-modal="true"`.
-- **Imports** — use the `@/` alias (it points to `src/`) for anything outside the current folder: `import { calculateHandPoints } from '@/utils/scoring'`. Keep `./` for files in the same folder. In `__tests__/`, the module under test may be imported from the parent folder with `../`. ESLint rejects any other `../` import. The alias is defined in both `tsconfig.json` (`paths`) and `vite.config.ts` (`resolve.alias`); keep them in sync.
+- **Imports** — use the `@/` alias (it points to `src/`) for anything outside the current folder: `import { calculateHandPoints } from '@/utils/scoring'`. Keep `./` for files in the same folder. Tests use `@/` for the module under test too; the existing tests still import it with `../` (ESLint allows that one level in `__tests__/`) and are switched when edited. ESLint rejects any other `../` import. The alias is defined in both `tsconfig.base.json` (`paths`) and `vite.config.ts` (`resolve.alias`); keep them in sync.
 - **Asset URLs** — build them from `import.meta.env.BASE_URL`, never as hard-coded `/…` paths.
-- **Formatting** — Prettier with `prettier-plugin-tailwindcss` (class sorting). ESLint enforces React Hooks rules.
+- **Formatting** — Prettier with `prettier-plugin-tailwindcss` (class sorting). ESLint enforces type-aware TypeScript rules (e.g. no forgotten promises) and the React Hooks rules.
 - **Links in docs** — relative paths only (`../src/...`), no machine-specific paths; anchors must match a heading. `npm run lint:md` checks Markdown and `npm run format:md` fixes it.
 
 ---
@@ -126,11 +126,10 @@ The end-of-game condition is `isOverScoreLimit()` in [`stats.ts`](../src/utils/s
 ## Before You Open a Pull Request
 
 ```bash
-npm run validate   # type-check, lint, format check, tests
-npm run build      # if you touched config, assets or dependencies
+npm run validate:full   # type-check, lint, Markdown lint, format check, tests, build
 ```
 
-The pre-commit hook runs lint-staged, the type-check and the tests automatically; CI repeats everything and builds the app.
+The pre-commit hook runs lint-staged, the type-check and the tests automatically; CI runs `npm run validate:full`.
 
 ---
 

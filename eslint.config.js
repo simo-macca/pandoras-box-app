@@ -5,23 +5,38 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'node_modules', '*.config.js', '*.config.ts', 'dist/**'],
+    ignores: [
+      'dist',
+      'coverage',
+      'node_modules',
+      '*.config.js',
+      '*.config.ts',
+      'dist/**',
+    ],
   },
   {
-    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.recommendedTypeChecked,
+    ],
     files: ['**/*.{ts,tsx}'],
+    // Type-aware rules ask the TypeScript project each file belongs to.
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'react-hooks/set-state-in-effect': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
-      '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': [
         'warn',
         {
@@ -50,6 +65,10 @@ export default tseslint.config(
     // folder with a single `../`; anything further up must use `@/`.
     files: ['**/__tests__/**/*.{ts,tsx}'],
     rules: {
+      // The existing tests use many `!` on values that are never undefined.
+      '@typescript-eslint/no-unnecessary-type-assertion': 'off',
+      // Vitest matchers such as `expect.objectContaining()` are typed `any`.
+      '@typescript-eslint/no-unsafe-assignment': 'off',
       'no-restricted-imports': [
         'error',
         {

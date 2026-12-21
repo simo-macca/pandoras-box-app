@@ -66,9 +66,9 @@ flowchart TD
 | Feedback | `react-hot-toast`, `canvas-confetti`, Web Audio API    | Toasts with undo, celebration, procedural sound |
 | Icons    | `lucide-react`                                         | SVG icons                                       |
 | Testing  | Vitest, React Testing Library, jest-dom, jsdom         | Unit, hook and component tests                  |
-| Quality  | ESLint, Prettier, Husky, lint-staged, GitHub Actions   | Static checks locally and in CI                 |
+| Quality  | ESLint, Prettier, markdownlint, Husky, lint-staged, CI | Static checks locally and in CI                 |
 
-Exact versions are pinned in [`package.json`](../package.json) and `package-lock.json`.
+Version ranges are in [`package.json`](../package.json); `package-lock.json` pins the exact versions.
 
 ---
 
@@ -78,7 +78,7 @@ Exact versions are pinned in [`package.json`](../package.json) and `package-lock
 pandoras-box-app/
 ├── .github/
 │   ├── CODEOWNERS                  # Default reviewers
-│   └── workflows/ci.yml            # CI: type-check, lint, format, test, build
+│   └── workflows/ci.yml            # CI: npm run validate:full
 ├── .husky/pre-commit               # lint-staged + type-check + tests
 ├── docs/                           # Project documentation
 ├── public/
@@ -93,11 +93,14 @@ pandoras-box-app/
 │   ├── components/
 │   │   ├── card-dictionary/        # Rules tab: CardDictionary, CategoryFilter,
 │   │   │                           # RulesGuide (+ GuideSection), OfficialPdfBanner,
+│   │   │                           # DictionarySectionHeader,
 │   │   │                           # Special/Event/Power/RuleCards sections
-│   │   ├── common/                 # AppLogo, HelpTooltip, RichText
+│   │   ├── common/                 # Modal, Switch, ExpandableText, HelpTooltip,
+│   │   │                           # RichText, AppLogo, GitHubIcon
 │   │   ├── events/                 # SeppukuModal, SeppukuPlayerChoice
 │   │   ├── layout/                 # Navbar, TabNavigation, Footer, ThemeToggle,
-│   │   │   │                       # LanguageSelector, SettingsModal, AppToaster
+│   │   │   │                       # LanguageSelector, SettingsModal, AppToaster,
+│   │   │   │                       # BackToTopButton
 │   │   │   └── settings/           # General, Backup and Legal settings sections
 │   │   ├── rule-cards/             # RuleCardDrawer, RuleCardSpotlight, RuleCardTile,
 │   │   │                           # ActiveRuleCardBanner
@@ -113,6 +116,7 @@ pandoras-box-app/
 │   │   ├── cards/                  # Special cards: coloured, open-wish, unique
 │   │   ├── events/                 # Event cards per expansion
 │   │   ├── translations/           # UI strings: types.ts + en, de, it, fr
+│   │   ├── appInfo.ts              # App version and repository URL
 │   │   ├── powerCards.ts           # Supercharge power cards (1ST / 2ND)
 │   │   ├── ruleCards.ts            # Pandora's Box rule cards
 │   │   ├── rulebookLinks.ts        # Rulebook PDF URLs per language
@@ -127,7 +131,10 @@ pandoras-box-app/
 ├── netlify.toml                    # Netlify build, headers and SPA fallback
 ├── vite.config.ts                  # Vite, PWA, base path, site-URL injection,
 │                                   # robots.txt / sitemap.xml, Vitest
-└── tsconfig.json · eslint.config.js · .prettierrc
+├── tsconfig.json                   # Points to tsconfig.app.json (app, strict index
+│                                   # checks) and tsconfig.test.json (tests); both
+│                                   # extend tsconfig.base.json
+└── eslint.config.js · .prettierrc
 ```
 
 Tests live next to the code in `__tests__/` folders.
@@ -153,7 +160,7 @@ interface GameState {
 
 - **Rounds and events share one list.** A `RoundEntry` with `isEvent: true` (Identity Theft, Seppuku, late joiner) stores the point deltas it applied and does **not** count as a round. Its `roundNumber` is the number of completed rounds before it; deleting a round renumbers rounds and re-anchors events.
 - **Actions**: `addRound`, `editRound`, `deleteRound`, `undoLastRound`, `applyIdentityTheft`, `applySeppuku`, `setActiveRuleCardIds`, `startNewGame`, `updateGameSetup` (handles late joiners), `resetCurrentGame`, `continueGame`, `concludeGame`, `resetAllData`, `exportGameState`, `importGameState`, `restoreGameState`.
-- **Game-over lifecycle**: an effect applies `getGameOverUpdate()` (a pure function in `stats.ts`). The match ends when a player **exceeds** the limit (`isOverScoreLimit`) or the optional round limit is reached; the lowest score is the winner. `continueGame` suppresses the automatic end until `concludeGame`.
+- **Game-over lifecycle**: every state change goes through `withGameOverRule()` (a pure function in `stats.ts`), so the flags always match the history and the limits. The match ends when a player **exceeds** the limit (`isOverScoreLimit`) or the optional round limit is reached; the lowest score is the winner. `continueGame` suppresses the automatic end until `concludeGame`.
 - **Events** are built by pure functions in `utils/events.ts`; the hook only appends or replaces entries. `applyIdentityTheft()` returns the swapped pair (or `null`), so the UI can name both players in the toast.
 - **Auto-save**: every state change is written to storage.
 - **Undo**: `App.tsx` wraps each action in `withUndo()`, which hands a deep copy of the previous state to `useUndoToast`; _Undo_ restores it through `restoreGameState`, which ignores snapshots that fail `sanitizeGameState()`.
@@ -197,7 +204,7 @@ export function calculateHandPoints(hand): number;
 
 Order of evaluation: Doomsday (50) or winner (0, −10 if Time Bomb defused) or card points (special cards ×2 when the _Double Special_ rule card is active, then Time Bomb ×2 if exploded or +10 if defused) → free adjustment, which is **always** applied (also on Doomsday, e.g. for Lucky Bastard). Results may be negative.
 
-**[`src/utils/stats.ts`](../src/utils/stats.ts)** — derived standings: totals, rounds won, rank (ascending), leader, danger zone (`DANGER_THRESHOLD_RATIO = 0.8`, house rule), progress and points remaining. `isOverScoreLimit(score, limit)` encodes the official end condition (`score > limit`); `countPlayedRounds`, `isRoundLimitReached` and `getGameOverUpdate` drive the game-over lifecycle.
+**[`src/utils/stats.ts`](../src/utils/stats.ts)** — derived standings: totals, rounds won, rank (ascending), leader, danger zone (`DANGER_THRESHOLD_RATIO = 0.8`, house rule), progress and points remaining. `isOverScoreLimit(score, limit)` encodes the official end condition (`score > limit`); `countPlayedRounds`, `isRoundLimitReached`, `getGameOverUpdate` and `withGameOverRule` drive the game-over lifecycle.
 
 **[`src/utils/events.ts`](../src/utils/events.ts)** — Identity Theft (`findIdentityTheftPair`, ties go to the first player in seating order), Seppuku (`buildSeppukuResult`), late joiners (house rule), `renumberRounds` and `getSeppukuChoices`.
 
@@ -219,7 +226,8 @@ Order of evaluation: Doomsday (50) or winner (0, −10 if Time Bomb defused) or 
 
 - players need a unique string `id`; blank names and unknown colours are repaired;
 - the limit is clamped to at least 50; invalid presets become `custom`; invalid round limits are dropped;
-- rounds without a `scores` object and scores without a finite `totalPoints` are discarded.
+- rounds without a `scores` object and scores without a finite `totalPoints` are discarded;
+- unknown event types and event details that don't fit their type are dropped; the entry and its points stay.
 
 It is used when loading from storage, importing a JSON backup and restoring an undo snapshot. All storage calls are wrapped in `try/catch` (private mode, quota errors).
 
@@ -240,8 +248,8 @@ Netlify serves `sw.js` with `Cache-Control: no-cache` so updates are picked up p
 ## UI Layer
 
 - Components are typed `React.FC<Props>` with a props interface at the top of the file.
-- Styling uses Tailwind utilities plus a small set of component classes defined in `src/index.css` (`card`, `btn` + `btn-primary` / `btn-secondary` / …, `segmented`, `option`, `input`, `modal-*`, `callout-*`, `progress-*`). Dialogs render through `components/common/Modal`. Dark mode uses the `dark` class on `<html>`, set by an inline script in `index.html` before first paint and kept in sync by `useTheme`.
-- Dialogs are controlled (`isOpen`, `onClose`), expose `role="dialog"` and `aria-modal`, and close on Esc.
+- Styling uses Tailwind utilities plus a small set of component classes defined in `src/index.css` (`card`, `btn` + `btn-primary` / `btn-secondary` / `btn-ghost` / `btn-magic` / …, `segmented`, `option`, `input`, `modal-*`, `callout-*`, `progress-*`, `eyebrow`, `section-title`) and design tokens (brand-tinted neutrals, radii, shadows). Reuse them before writing long utility strings. Dialogs render through `components/common/Modal`. Dark mode uses the `dark` class on `<html>`, set by an inline script in `index.html` before first paint and kept in sync by `useTheme`.
+- Dialogs are controlled (`isOpen`, `onClose`) and mounted only while open, so each opening starts from fresh state without a resetting effect (the calculator only remembers the selected player). They expose `role="dialog"` and `aria-modal`, and close on Esc.
 - Asset URLs use `import.meta.env.BASE_URL`, so the app works at a domain root (Netlify) or under a sub-path (GitHub Pages).
 - Animations respect `prefers-reduced-motion`.
 
@@ -264,7 +272,7 @@ Netlify serves `sw.js` with `Cache-Control: no-cache` so updates are picked up p
 ## Testing
 
 - **Unit** — `src/utils/__tests__/`: scoring (including Doomsday adjustment and Time Bomb rules), stats, storage and sanitisation, i18n, colours.
-- **Data integrity** — `src/data/__tests__/gameData.test.ts`: card counts, point values, translations in all languages, power-card timings per rulebook.
+- **Data integrity** — `src/data/__tests__/`: card counts, point values, translations in all languages, power-card timings per rulebook (`gameData.test.ts`) and the official English card names (`officialNames.test.ts`).
 - **Hooks** — `src/hooks/__tests__/`: game engine (rounds, events, late joiners, game-over rule, import validation), modals, theme, modal accessibility.
 - **Components** — `src/components/**/__tests__/`: setup, score limits, calculator (multiple winners, unique-card cap), modifiers, leaderboard, history, Seppuku, rule-card drawer (several active cards), dictionary.
 

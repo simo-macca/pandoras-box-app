@@ -2,10 +2,11 @@ import { describe, it, expect } from 'vitest';
 import {
   PAWN_COLORS,
   ALL_PLAYER_COLORS,
+  pickPlayerColor,
   ALL_PAWN_COLORS,
   getPlayerColorTheme,
   DEFAULT_PLAYERS,
-} from '../colors';
+} from '@/utils/colors';
 import { PlayerColor } from '@/types/game';
 
 describe('colors utils', () => {
@@ -71,5 +72,11 @@ describe('colors utils', () => {
     colors.forEach((c) => {
       expect(ALL_PLAYER_COLORS).toContain(c);
     });
+  });
+
+  it('picks the first free colour, then one by position', () => {
+    expect(pickPlayerColor(new Set(), 3)).toBe('red');
+    expect(pickPlayerColor(new Set(['red', 'blue']), 0)).toBe('green');
+    expect(pickPlayerColor(new Set(ALL_PLAYER_COLORS), 9)).toBe('blue');
   });
 });

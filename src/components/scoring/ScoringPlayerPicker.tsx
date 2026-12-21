@@ -24,6 +24,7 @@ export const ScoringPlayerPicker: React.FC<ScoringPlayerPickerProps> = ({
   const t = TRANSLATIONS[language];
   const activePlayer =
     players.find((p) => p.id === selectedPlayerId) || players[0];
+  if (!activePlayer) return null;
   const activeColorTheme = getPlayerColorTheme(activePlayer.color);
 
   return (

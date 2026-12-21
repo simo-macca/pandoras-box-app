@@ -1,4 +1,4 @@
-import { HandScore, SeppukuOutcome, TimeBombModifier } from '@/types/game';
+import { HandScore, SeppukuOutcome } from '@/types/game';
 
 export const CARD_POINTS = {
   SPECIAL: 7,
@@ -47,7 +47,7 @@ export const DEFAULT_HAND_SCORE: Omit<HandScore, 'totalPoints'> = {
   fuckYouCount: 0,
   mimicryCount: 0,
   isDoomsday: false,
-  timeBombModifier: 'none' as TimeBombModifier,
+  timeBombModifier: 'none',
   customModifier: 0,
 };
 

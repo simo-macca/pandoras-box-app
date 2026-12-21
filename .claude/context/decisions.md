@@ -2,6 +2,34 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: no state set in effects (user)
+
+- `react-hooks/set-state-in-effect` is on. The game-over flags are set by `withGameOverRule()` inside every state change; the dialogs with their own state (calculator, setup, Seppuku, settings) mount only while open. The calculator still opens on the last selected player.
+- An open dialog starts again only when the data it was opened with changes. Before, using the undo toast cleared the input of an open calculator or setup dialog, and any re-render cleared the choices of a Seppuku entry being edited.
+
+## 2026-12-22: strict index checks for app code only (user)
+
+- `noUncheckedIndexedAccess` in `tsconfig.app.json`; tests use `tsconfig.test.json` without it (187 findings against 12 in app code). `type-check` is `tsc -b`, because `tsc --noEmit` on the referencing `tsconfig.json` checks nothing.
+
+## 2026-12-22: coverage as a report, not a gate (user)
+
+- `npm run test:coverage` (`@vitest/coverage-v8`), no minimum, not part of `validate`. First run: 68.5 % of statements; `src/components/layout/`, `App.tsx` and `GameOverModal` had no tests.
+
+## 2026-12-22: type-aware linting (user)
+
+- ESLint uses `recommendedTypeChecked` with `projectService`; `no-explicit-any` is on again. Two rules are off in `__tests__/`: `no-unnecessary-type-assertion` (102 existing `!`) and `no-unsafe-assignment` (Vitest matchers are typed `any`).
+
+## 2026-12-21: README as a short front page (docs-refresh skill)
+
+- `README.md` holds what the app does, a quick start, the main commands and the docs index; feature details, the full script list and the project structure live only in `docs/`. The rule is in `.claude/rules/docs.md`.
+- `personal/` is git-ignored (user) and holds the TypeScript practice guide.
+
+## 2026-12-21: one npm task for all CI checks (user)
+
+- `npm run validate:full` (`validate`, then `build`) is the single check step in `.github/workflows/ci.yml`; CI no longer keeps its own list; it lives in `package.json`. Trade-off accepted: CI shows one step, and the failing script is found in its log.
+- `npm run fix` runs ESLint, markdownlint and Prettier in write mode; same restrictions as the other formatters.
+- `.claude/launch.json` also has a `preview` configuration (port 4173); it serves `dist/`, so run `npm run build` first.
+
 ## 2026-11-25: Release skill
 
 - Release steps captured in `.claude/skills/release/SKILL.md` (manual `/release` only), following the existing `chore(release): X.Y.Z` + annotated `vX.Y.Z` tag pattern.

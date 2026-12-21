@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Scale, Settings as SettingsIcon } from 'lucide-react';
 import { Language, ThemeMode } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
@@ -23,8 +23,11 @@ interface SettingsModalProps {
   initialTab?: 'settings' | 'legal';
 }
 
-export const SettingsModal: React.FC<SettingsModalProps> = ({
-  isOpen,
+export const SettingsModal: React.FC<SettingsModalProps> = (props) =>
+  // Mounted only while open, so it always starts on `initialTab`.
+  props.isOpen ? <SettingsDialog {...props} /> : null;
+
+const SettingsDialog: React.FC<SettingsModalProps> = ({
   onClose,
   language,
   onLanguageChange,
@@ -42,15 +45,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     soundEffects.hapticEnabled
   );
 
-  useEffect(() => {
-    if (isOpen) {
-      setActiveTab(initialTab);
-    }
-  }, [isOpen, initialTab]);
-
-  useModalA11y(isOpen, onClose);
-
-  if (!isOpen) return null;
+  useModalA11y(true, onClose);
 
   const t = TRANSLATIONS[language];
 

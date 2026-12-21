@@ -58,20 +58,25 @@ The service worker is only generated for production builds. To test offline beha
 
 ## Available Scripts
 
-| Command                | Description                                                          |
-| :--------------------- | :------------------------------------------------------------------- |
-| `npm run dev`          | Start the Vite dev server with hot reload.                           |
-| `npm run build`        | Type-check (`tsc -b`) and build into `dist/` (incl. service worker). |
-| `npm run preview`      | Serve `dist/` locally (`http://localhost:4173/`).                    |
-| `npm run test`         | Run all tests once (Vitest).                                         |
-| `npm run test:watch`   | Run tests in watch mode.                                             |
-| `npm run lint`         | ESLint, including React Hooks rules.                                 |
-| `npm run lint:md`      | Lint Markdown files with markdownlint-cli2.                          |
-| `npm run type-check`   | TypeScript check without output (`tsc --noEmit`).                    |
-| `npm run format`       | Format everything with Prettier (sorts Tailwind classes).            |
-| `npm run format:check` | Check formatting without writing.                                    |
-| `npm run format:md`    | Format and autofix Markdown (Prettier, then markdownlint `--fix`).   |
-| `npm run validate`     | type-check → lint → lint:md → format:check → test (CI minus build).  |
+| Command                 | Description                                                          |
+| :---------------------- | :------------------------------------------------------------------- |
+| `npm run dev`           | Start the Vite dev server with hot reload.                           |
+| `npm run build`         | Type-check (`tsc -b`) and build into `dist/` (incl. service worker). |
+| `npm run preview`       | Serve `dist/` locally (`http://localhost:4173/`).                    |
+| `npm run test`          | Run all tests once (Vitest).                                         |
+| `npm run test:watch`    | Run tests in watch mode.                                             |
+| `npm run test:coverage` | Run all tests once and report how much of `src/` they cover.         |
+| `npm run lint`          | ESLint: type-aware TypeScript rules and React Hooks rules.           |
+| `npm run lint:md`       | Lint Markdown files with markdownlint-cli2.                          |
+| `npm run type-check`    | TypeScript check of app code and tests, emits nothing (`tsc -b`).    |
+| `npm run format`        | Format everything with Prettier (sorts Tailwind classes).            |
+| `npm run format:check`  | Check formatting without writing.                                    |
+| `npm run format:md`     | Format and autofix Markdown (Prettier, then markdownlint `--fix`).   |
+| `npm run validate`      | type-check → lint → lint:md → format:check → test (CI minus build).  |
+| `npm run validate:full` | `validate` → build: exactly what CI runs.                            |
+| `npm run fix`           | Every auto-fixer: ESLint `--fix` → markdownlint `--fix` → Prettier.  |
+
+`validate`, `validate:full` and `fix` stop at the first failing command. The two `validate` scripts never change source files.
 
 ---
 
@@ -83,6 +88,8 @@ npm run test:watch                                 # watch mode
 npx vitest run src/utils/__tests__/scoring.test.ts # one file
 npx vitest run -t "calculateHandPoints"            # by test name
 ```
+
+Coverage is a report, not a gate: no minimum is enforced. The HTML version is written to `coverage/` (git-ignored).
 
 | Folder                         | Covers                                                               |
 | :----------------------------- | :------------------------------------------------------------------- |
@@ -107,7 +114,7 @@ The commit is blocked if any step fails.
 
 ### On every push / pull request (GitHub Actions)
 
-[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `npm ci`, type-check, lint, Markdown lint, format check, tests and a production build on Node 24, the same version Netlify uses.
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs `npm ci` and `npm run validate:full` (type-check, lint, Markdown lint, format check, tests and a production build) on Node 24, the same version Netlify uses. The checks are one CI step, so look in its log for the script that failed.
 
 ---
 

@@ -18,9 +18,5 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run type-check
-      - run: npm run lint
-      - run: npm run lint:md
-      - run: npm run format:check
-      - run: npm run test
-      - run: npm run build
+      # The list of checks lives in package.json; the log names the failing script.
+      - run: npm run validate:full

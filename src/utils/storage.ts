@@ -8,6 +8,10 @@ import {
   PlayerColor,
   RoundEntry,
   HandScore,
+  RoundEventMetadata,
+  RoundEventType,
+  SeppukuEventMetadata,
+  SeppukuOutcome,
 } from '@/types/game';
 
 /** Prefixes of the keys that carry the app version (e.g. `frantic_lang_v1.2.0`). */
@@ -35,7 +39,8 @@ function compareVersionSuffixes(a: string, b: string): number {
   const pb = parse(b);
   if (!pa || !pb) return pa ? 1 : pb ? -1 : 0;
   for (let i = 0; i < 3; i += 1) {
-    if (pa[i] !== pb[i]) return pa[i] - pb[i];
+    const difference = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (difference !== 0) return difference;
   }
   return 0;
 }
@@ -54,9 +59,10 @@ export function readVersionedItem(key: string, prefix: string): string | null {
     .sort((a, b) =>
       compareVersionSuffixes(a.slice(prefix.length), b.slice(prefix.length))
     );
-  if (legacyKeys.length === 0) return null;
+  const newestKey = legacyKeys[legacyKeys.length - 1];
+  if (newestKey === undefined) return null;
 
-  const value = localStorage.getItem(legacyKeys[legacyKeys.length - 1]);
+  const value = localStorage.getItem(newestKey);
   if (value === null) return null;
   localStorage.setItem(key, value);
   legacyKeys.forEach((k) => localStorage.removeItem(k));
@@ -115,11 +121,88 @@ const VALID_PRESETS: readonly GameConfig['presetName'][] = [
   'custom',
 ];
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
+export const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
 const isFiniteNumber = (v: unknown): v is number =>
   typeof v === 'number' && Number.isFinite(v);
+
+const VALID_EVENT_TYPES: readonly RoundEventType[] = [
+  'identity-theft',
+  'seppuku',
+  'late-joiner',
+];
+const VALID_OUTCOMES: readonly SeppukuOutcome[] = [
+  'risk_number',
+  'risk_special',
+  'no_risk',
+];
+
+/** Seppuku choices without the entries that cannot be read. */
+function sanitizeSeppukuChoices(
+  raw: Record<string, unknown>
+): SeppukuEventMetadata['choices'] {
+  const choices: SeppukuEventMetadata['choices'] = {};
+  Object.entries(raw).forEach(([playerId, item]) => {
+    if (!isRecord(item) || !isFiniteNumber(item.points)) return;
+    const outcome = VALID_OUTCOMES.find((o) => o === item.outcome);
+    if (!outcome || typeof item.playerName !== 'string') return;
+    choices[playerId] = {
+      playerName: item.playerName,
+      outcome,
+      points: item.points,
+    };
+  });
+  return choices;
+}
+
+/** Details of an event entry, or `undefined` when they don't fit its type. */
+function sanitizeEventMetadata(
+  eventType: RoundEventType | undefined,
+  raw: unknown
+): RoundEventMetadata | undefined {
+  if (!isRecord(raw)) return undefined;
+  if (eventType === 'seppuku') {
+    return isRecord(raw.choices)
+      ? { choices: sanitizeSeppukuChoices(raw.choices) }
+      : undefined;
+  }
+  if (eventType === 'identity-theft') {
+    const {
+      lowPlayerId,
+      highPlayerId,
+      lowPlayerName,
+      highPlayerName,
+      lowScoreBefore,
+      highScoreBefore,
+    } = raw;
+    return typeof lowPlayerId === 'string' &&
+      typeof highPlayerId === 'string' &&
+      typeof lowPlayerName === 'string' &&
+      typeof highPlayerName === 'string' &&
+      isFiniteNumber(lowScoreBefore) &&
+      isFiniteNumber(highScoreBefore)
+      ? {
+          lowPlayerId,
+          highPlayerId,
+          lowPlayerName,
+          highPlayerName,
+          lowScoreBefore,
+          highScoreBefore,
+        }
+      : undefined;
+  }
+  if (eventType === 'late-joiner') {
+    const { playerId, playerName, startingScore, highestScoreBefore } = raw;
+    return typeof playerId === 'string' &&
+      typeof playerName === 'string' &&
+      isFiniteNumber(startingScore) &&
+      isFiniteNumber(highestScoreBefore)
+      ? { playerId, playerName, startingScore, highestScoreBefore }
+      : undefined;
+  }
+  return undefined;
+}
 
 /**
  * Validates and normalises an untrusted game state (localStorage, JSON import,
@@ -142,7 +225,7 @@ export function sanitizeGameState(input: unknown): GameState | null {
         : `Player ${idx + 1}`;
     const color = VALID_COLORS.includes(raw.color as PlayerColor)
       ? (raw.color as PlayerColor)
-      : VALID_COLORS[idx % VALID_COLORS.length];
+      : (VALID_COLORS[idx % VALID_COLORS.length] ?? 'red');
     players.push({ id: raw.id, name, color });
   });
   if (players.length === 0) return null;
@@ -173,8 +256,17 @@ export function sanitizeGameState(input: unknown): GameState | null {
           };
         }
       });
+      const {
+        eventType: rawEventType,
+        eventMetadata: rawMetadata,
+        ...entry
+      } = raw;
+      const eventType = VALID_EVENT_TYPES.find((type) => type === rawEventType);
+      const eventMetadata = sanitizeEventMetadata(eventType, rawMetadata);
       rounds.push({
-        ...(raw as unknown as RoundEntry),
+        ...(entry as unknown as RoundEntry),
+        ...(eventType && { eventType }),
+        ...(eventMetadata && { eventMetadata }),
         roundNumber: isFiniteNumber(raw.roundNumber) ? raw.roundNumber : 0,
         timestamp: isFiniteNumber(raw.timestamp) ? raw.timestamp : Date.now(),
         scores,

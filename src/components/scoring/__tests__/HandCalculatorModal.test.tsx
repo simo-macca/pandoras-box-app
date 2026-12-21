@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { HandCalculatorModal } from '../HandCalculatorModal';
+import { HandCalculatorModal } from '@/components/scoring/HandCalculatorModal';
 import { Player } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
 
@@ -342,5 +342,42 @@ describe('HandCalculatorModal component', () => {
       />
     );
     expect(screen.getByRole('status')).toHaveTextContent(/Double Special/);
+  });
+
+  it('starts from fresh hands on reopening, with the same player', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<HandCalculatorModal {...defaultProps} />);
+    await user.selectOptions(screen.getByLabelText(/player name:/i), 'p2');
+    await user.click(screen.getByLabelText('Increase number 5'));
+    expect(getPlayerTotalBanner()).toHaveTextContent('5');
+
+    rerender(<HandCalculatorModal {...defaultProps} isOpen={false} />);
+    rerender(<HandCalculatorModal {...defaultProps} />);
+
+    expect(screen.getByText('BO')).toBeInTheDocument();
+    expect(getPlayerTotalBanner()).toHaveTextContent('0');
+  });
+
+  it('keeps the entered cards when the parent renders again', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<HandCalculatorModal {...defaultProps} />);
+    await user.click(screen.getByLabelText('Increase number 5'));
+
+    rerender(<HandCalculatorModal {...defaultProps} players={[...players]} />);
+
+    expect(getPlayerTotalBanner()).toHaveTextContent('5');
+  });
+
+  it('shows the free adjustment of the selected player', async () => {
+    const user = userEvent.setup();
+    render(<HandCalculatorModal {...defaultProps} />);
+    const picker = screen.getByLabelText(/player name:/i);
+    await user.type(screen.getByLabelText(t.scoring.customModifier), '-15');
+
+    await user.selectOptions(picker, 'p2');
+    expect(screen.getByLabelText(t.scoring.customModifier)).toHaveValue('');
+
+    await user.selectOptions(picker, 'p1');
+    expect(screen.getByLabelText(t.scoring.customModifier)).toHaveValue('-15');
   });
 });

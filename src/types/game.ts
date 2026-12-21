@@ -71,6 +71,12 @@ export interface LateJoinerEventMetadata {
   highestScoreBefore: number;
 }
 
+/** Score-changing events that are stored as their own history entry. */
+export type RoundEventType = 'identity-theft' | 'seppuku' | 'late-joiner';
+
+export type RoundEventMetadata =
+  IdentityTheftEventMetadata | SeppukuEventMetadata | LateJoinerEventMetadata;
+
 export interface RoundEntry {
   id?: string;
   roundNumber: number;
@@ -80,12 +86,8 @@ export interface RoundEntry {
   scores: Record<string, HandScore>;
   notes?: string;
   isEvent?: boolean;
-  eventType?: 'identity-theft' | 'seppuku' | 'late-joiner' | string;
-  eventMetadata?:
-    | IdentityTheftEventMetadata
-    | SeppukuEventMetadata
-    | LateJoinerEventMetadata
-    | Record<string, any>;
+  eventType?: RoundEventType;
+  eventMetadata?: RoundEventMetadata;
 }
 
 export interface GameConfig {

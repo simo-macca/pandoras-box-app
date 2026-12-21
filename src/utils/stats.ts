@@ -34,10 +34,11 @@ export function calculatePlayerStats(
   rounds.forEach((round) => {
     players.forEach((p) => {
       const roundScore = round.scores[p.id];
-      if (roundScore) {
-        totals[p.id].score += roundScore.totalPoints;
+      const total = totals[p.id];
+      if (roundScore && total) {
+        total.score += roundScore.totalPoints;
         if (roundScore.isWinner) {
-          totals[p.id].wins += 1;
+          total.wins += 1;
         }
       }
     });
@@ -135,4 +136,15 @@ export function getGameOverUpdate(
     return { winnerId: leaderId };
   }
   return null;
+}
+
+/** Returns `state` with the game-over flags brought up to date. */
+export function withGameOverRule(state: GameState): GameState {
+  const stats = calculatePlayerStats(
+    state.players,
+    state.rounds,
+    state.config.targetScore
+  );
+  const update = getGameOverUpdate(state, stats);
+  return update ? { ...state, ...update } : state;
 }

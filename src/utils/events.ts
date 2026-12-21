@@ -186,10 +186,8 @@ export function getSeppukuChoices(
   const metadata = entry?.eventMetadata;
   if (!metadata || !('choices' in metadata)) return undefined;
   const result: Record<string, SeppukuOutcome> = {};
-  Object.entries((metadata as SeppukuEventMetadata).choices ?? {}).forEach(
-    ([playerId, item]) => {
-      result[playerId] = item.outcome;
-    }
-  );
+  Object.entries(metadata.choices).forEach(([playerId, item]) => {
+    result[playerId] = item.outcome;
+  });
   return result;
 }

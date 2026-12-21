@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Flame, Shield, Swords, Pencil } from 'lucide-react';
 import { Player, Language, SeppukuOutcome } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
@@ -20,8 +20,16 @@ interface SeppukuModalProps {
   initialChoices?: Record<string, SeppukuOutcome>;
 }
 
-export const SeppukuModal: React.FC<SeppukuModalProps> = ({
-  isOpen,
+export const SeppukuModal: React.FC<SeppukuModalProps> = (props) => {
+  const { isOpen, players, initialChoices } = props;
+  if (!isOpen || players.length === 0) return null;
+  // Mounted only while open, so every opening starts from fresh choices. The
+  // key does the same when the players or the edited entry change meanwhile.
+  const key = JSON.stringify([players.map((p) => p.id), initialChoices]);
+  return <SeppukuDialog key={key} {...props} />;
+};
+
+const SeppukuDialog: React.FC<SeppukuModalProps> = ({
   onClose,
   players,
   onApplySeppuku,
@@ -33,21 +41,13 @@ export const SeppukuModal: React.FC<SeppukuModalProps> = ({
   const isEditing = Boolean(editingRoundId);
 
   // Default every player to 'no_risk' (+21 pts) or use initialChoices if editing
-  const [choices, setChoices] = useState<Record<string, SeppukuOutcome>>({});
+  const [choices, setChoices] = useState<Record<string, SeppukuOutcome>>(() =>
+    Object.fromEntries(
+      players.map((p) => [p.id, initialChoices?.[p.id] ?? 'no_risk'])
+    )
+  );
 
-  useEffect(() => {
-    if (isOpen) {
-      const initial: Record<string, SeppukuOutcome> = {};
-      players.forEach((p) => {
-        initial[p.id] = initialChoices?.[p.id] || 'no_risk';
-      });
-      setChoices(initial);
-    }
-  }, [isOpen, players, initialChoices]);
-
-  useModalA11y(isOpen, onClose);
-
-  if (!isOpen || players.length === 0) return null;
+  useModalA11y(true, onClose);
 
   const handleSelectOutcome = (playerId: string, outcome: SeppukuOutcome) => {
     soundEffects.playClick();

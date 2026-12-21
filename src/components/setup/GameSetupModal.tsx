@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Play, RotateCcw, AlertTriangle, Users, Check } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { Player, GameConfig, Language, PlayerColor } from '@/types/game';
@@ -6,7 +6,7 @@ import { TRANSLATIONS } from '@/data/translations';
 import { PlayerConfig } from './PlayerConfig';
 import { ScoreLimitSelector } from './ScoreLimitSelector';
 import { RoundLimitSelector } from './RoundLimitSelector';
-import { ALL_PLAYER_COLORS } from '@/utils/colors';
+import { ALL_PLAYER_COLORS, pickPlayerColor } from '@/utils/colors';
 import { soundEffects } from '@/utils/sound';
 import { getRecommendedPresets } from '@/utils/scoring';
 import { useModalA11y } from '@/hooks/useModalA11y';
@@ -27,8 +27,30 @@ interface GameSetupModalProps {
   language: Language;
 }
 
-export const GameSetupModal: React.FC<GameSetupModalProps> = ({
-  isOpen,
+/** Gives players without a free, offered colour a new one. */
+function withUniqueColors(players: Player[]): Player[] {
+  const used = new Set<PlayerColor>();
+  return players.map((p, idx) => {
+    // White and black are not offered (black cards are not a colour).
+    const color =
+      used.has(p.color) || !ALL_PLAYER_COLORS.includes(p.color)
+        ? pickPlayerColor(used, idx)
+        : p.color;
+    used.add(color);
+    return { ...p, color };
+  });
+}
+
+export const GameSetupModal: React.FC<GameSetupModalProps> = (props) => {
+  const { isOpen, currentPlayers, currentConfig } = props;
+  if (!isOpen) return null;
+  // Mounted only while open, so every opening starts from the current setup.
+  // The key does the same when the setup changes meanwhile (undo toast).
+  const key = JSON.stringify([currentPlayers, currentConfig]);
+  return <GameSetupDialog key={key} {...props} />;
+};
+
+const GameSetupDialog: React.FC<GameSetupModalProps> = ({
   onClose,
   currentPlayers,
   currentConfig,
@@ -38,7 +60,9 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
 }) => {
   const t = TRANSLATIONS[language];
 
-  const [draftPlayers, setDraftPlayers] = useState<Player[]>(currentPlayers);
+  const [draftPlayers, setDraftPlayers] = useState<Player[]>(() =>
+    withUniqueColors(currentPlayers)
+  );
   const [draftConfig, setDraftConfig] = useState<GameConfig>(currentConfig);
   const [draftRoundLimit, setDraftRoundLimit] = useState<string>(
     currentConfig.roundLimit ? String(currentConfig.roundLimit) : ''
@@ -50,44 +74,12 @@ export const GameSetupModal: React.FC<GameSetupModalProps> = ({
   );
   const [showConfirmReset, setShowConfirmReset] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      const used = new Set<PlayerColor>();
-      const sanitized = currentPlayers.map((p, idx) => {
-        let color = p.color;
-        // White and black are not offered (black cards are not a colour).
-        if (used.has(color) || !ALL_PLAYER_COLORS.includes(color)) {
-          const available = ALL_PLAYER_COLORS.find((c) => !used.has(c));
-          color =
-            available || ALL_PLAYER_COLORS[idx % ALL_PLAYER_COLORS.length];
-        }
-        used.add(color);
-        return { ...p, color };
-      });
-      setDraftPlayers(sanitized);
-      setDraftConfig(currentConfig);
-      setDraftRoundLimit(
-        currentConfig.roundLimit ? String(currentConfig.roundLimit) : ''
-      );
-      setShowConfirmReset(false);
-      setCustomValue(
-        currentConfig.presetName === 'custom'
-          ? String(currentConfig.targetScore)
-          : '150'
-      );
-    }
-  }, [isOpen, currentPlayers, currentConfig]);
-
-  useModalA11y(isOpen, onClose);
-
-  if (!isOpen) return null;
+  useModalA11y(true, onClose);
 
   const handleAddPlayer = () => {
     if (draftPlayers.length >= 8) return;
     const usedColors = new Set(draftPlayers.map((p) => p.color));
-    const nextColor: PlayerColor =
-      ALL_PLAYER_COLORS.find((c: PlayerColor) => !usedColors.has(c)) ||
-      ALL_PLAYER_COLORS[draftPlayers.length % ALL_PLAYER_COLORS.length];
+    const nextColor = pickPlayerColor(usedColors, draftPlayers.length);
 
     const newPlayer: Player = {
       id: `p_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,

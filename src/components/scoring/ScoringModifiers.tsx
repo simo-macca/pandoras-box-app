@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Bomb, Skull } from 'lucide-react';
 import { Language, TableTimeBombMode, TimeBombModifier } from '@/types/game';
 import { TRANSLATIONS } from '@/data/translations';
@@ -32,32 +32,30 @@ export const ScoringModifiers: React.FC<ScoringModifiersProps> = ({
 }) => {
   const t = TRANSLATIONS[language];
 
-  const [localCustomModifier, setLocalCustomModifier] = useState<string>(
+  const [typedModifier, setTypedModifier] = useState(
     customModifier ? String(customModifier) : ''
   );
-
-  useEffect(() => {
-    setLocalCustomModifier((prev) => {
-      const parsed = parseInt(prev, 10);
-      const currentNumber = isNaN(parsed) ? 0 : parsed;
-      if (currentNumber !== customModifier) {
-        return customModifier === 0 ? '' : String(customModifier);
-      }
-      return prev;
-    });
-  }, [customModifier]);
+  // When the value changes from outside (another player, a reset), show it.
+  // Text that already stands for it stays as typed ("+5", or a lone "-").
+  const [shownModifier, setShownModifier] = useState(customModifier);
+  if (customModifier !== shownModifier) {
+    setShownModifier(customModifier);
+    if ((parseInt(typedModifier, 10) || 0) !== customModifier) {
+      setTypedModifier(customModifier === 0 ? '' : String(customModifier));
+    }
+  }
 
   const handleCustomModifierChange = (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const val = e.target.value;
     if (val === '' || val === '-' || val === '+') {
-      setLocalCustomModifier(val);
+      setTypedModifier(val);
       onChangeCustomModifier(0);
       return;
     }
     if (/^[+-]?\d+$/.test(val)) {
-      setLocalCustomModifier(val);
+      setTypedModifier(val);
       const parsed = parseInt(val, 10);
       if (!isNaN(parsed)) {
         onChangeCustomModifier(parsed);
@@ -67,13 +65,11 @@ export const ScoringModifiers: React.FC<ScoringModifiersProps> = ({
 
   const handleCustomModifierBlur = () => {
     if (
-      localCustomModifier === '' ||
-      localCustomModifier === '-' ||
-      localCustomModifier === '+'
+      typedModifier === '' ||
+      typedModifier === '-' ||
+      typedModifier === '+'
     ) {
-      setLocalCustomModifier(
-        customModifier === 0 ? '' : String(customModifier)
-      );
+      setTypedModifier(customModifier === 0 ? '' : String(customModifier));
     }
   };
 
@@ -186,7 +182,7 @@ export const ScoringModifiers: React.FC<ScoringModifiersProps> = ({
               inputMode="numeric"
               pattern="[+-]?[0-9]*"
               placeholder="0"
-              value={localCustomModifier}
+              value={typedModifier}
               onChange={handleCustomModifierChange}
               onBlur={handleCustomModifierBlur}
               className="input w-28 shrink-0 text-center tabular-nums"

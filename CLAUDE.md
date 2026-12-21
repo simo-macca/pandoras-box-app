@@ -4,7 +4,7 @@ Offline score-keeper PWA for the card game Frantic / Pandora's Box (Rulefactory)
 
 - Architecture and folder map: [`.claude/context/overview.md`](.claude/context/overview.md)
 - Decisions log: [`.claude/context/decisions.md`](.claude/context/decisions.md)
-- Path-scoped rules (loaded automatically): [`.claude/rules/`](.claude/rules/): `components.md`, `state-logic.md`, `tests.md`, `docs.md`
+- Path-scoped rules (loaded automatically): [`.claude/rules/`](.claude/rules/): `typescript.md`, `typescript-practice.md`, `components.md`, `state-logic.md`, `tests.md`, `docs.md`
 - Releases: run the `release` skill (`/release`); see [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md)
 
 ## Stack & Scripts
@@ -15,9 +15,11 @@ Offline score-keeper PWA for the card game Frantic / Pandora's Box (Rulefactory)
 - Key scripts:
   - `npm run build`: `tsc -b && vite build`
   - `npm run test`: `vitest run`
+  - `npm run test:coverage`: the tests plus a coverage report (no minimum); only when asked
   - `npm run validate`: type-check + lint + lint:md + format:check + test
+  - `npm run validate:full`: `validate` + build; the single step CI runs
   - Read-only checks: `npm run lint`, `npm run lint:md`, `npm run type-check`, `npm run format:check`
-  - Formatters (`npm run format`, `npm run format:md`, `eslint --fix`, `markdownlint-cli2 --fix`): only as the global formatter rule allows.
+  - Formatters (`npm run fix`, `npm run format`, `npm run format:md`, `eslint --fix`, `markdownlint-cli2 --fix`): only as the global formatter rule allows.
 
 ## Domain Rules (Must Not Regress)
 
@@ -33,5 +35,5 @@ Offline score-keeper PWA for the card game Frantic / Pandora's Box (Rulefactory)
 
 - **Pre-commit hook**: `git commit` triggers `.husky/pre-commit`, which formats staged files (lint-staged), type-checks and runs the full test suite. This is expected and does not count as running a formatter or as the one allowed `npm run test`.
 - **`npm run test`**: only ONCE at the very end of a task; never after intermediate edits.
-- **Before pushing a feature branch**: `npm run build` and `npm run test` once; commit any fixes.
+- **Before pushing a feature branch**: `npm run validate:full` once (it includes the one allowed `npm run test`); commit any fixes.
 - **Docs**: `docs/` must stay in sync with behaviour changes; user-visible changes get an `[Unreleased]` entry in `CHANGELOG.md`.

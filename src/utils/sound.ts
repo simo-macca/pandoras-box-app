@@ -20,7 +20,7 @@ class SoundEffectsManager {
       }
     }
     if (this.audioCtx && this.audioCtx.state === 'suspended') {
-      this.audioCtx.resume();
+      void this.audioCtx.resume();
     }
     return this.audioCtx;
   }
