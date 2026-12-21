@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/simo-macca/pandoras-box-app/actions/workflows/ci.yml/badge.svg)](https://github.com/simo-macca/pandoras-box-app/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-61dafb.svg?style=flat&logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6.svg?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6.svg?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff.svg?style=flat&logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8.svg?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
 [![PWA](https://img.shields.io/badge/PWA-offline_ready-5a0fc8.svg?style=flat)](docs/FEATURES.md#11-offline-use-persistence-backup--restore)
