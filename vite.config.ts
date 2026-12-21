@@ -103,28 +103,27 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     build: {
-      rollupOptions: {
+      // The minified bundle has no licence comments: publish them in one file.
+      license: { fileName: 'third-party-licenses.md' },
+      rolldownOptions: {
         output: {
           // Third-party code changes rarely: keep it in its own long-cached chunk.
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (
-                /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(
-                  id
-                )
-              ) {
-                return 'react-vendor';
-              }
-              return 'vendor';
-            }
-            return undefined;
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 2,
+              },
+              { name: 'vendor', test: /[\\/]node_modules[\\/]/, priority: 1 },
+            ],
           },
         },
       },
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': path.resolve(import.meta.dirname, './src'),
       },
     },
     test: {

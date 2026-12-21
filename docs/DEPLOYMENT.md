@@ -20,7 +20,7 @@ npm run build
 ```
 
 1. `tsc -b` — type-check.
-2. `vite build` — bundle, minify and hash assets; copy `public/` (icons, manifest, `rules/*.pdf`); generate the service worker.
+2. `vite build` — bundle, minify and hash assets; copy `public/` (icons, manifest, `rules/*.pdf`); write the libraries' licences to `third-party-licenses.md`; generate the service worker.
 
 ```text
 dist/

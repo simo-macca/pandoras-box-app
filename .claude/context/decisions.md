@@ -2,6 +2,13 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Vite 8 (user)
+
+- Vite 6 → 8 (7 tested on the way) with `@vitejs/plugin-react` 6. The build is made by Rolldown, so the vendor chunks use `build.rolldownOptions.output.codeSplitting` instead of `manualChunks`; the chunk split stays the same, plus a 0.6 kB runtime file.
+- `esbuild` is no longer installed, so it left `allowScripts`.
+- Vite 8 removes licence comments from minified code, so `build.license` publishes them as `third-party-licenses.md` (Claude).
+- Vite's default targets rise to Chrome / Edge 111, Firefox 114, Safari 16.4; Tailwind CSS 4 already needed Chrome 111, Safari 16.4 and Firefox 128.
+
 ## 2026-12-22: React 19 (user)
 
 - `react` and `react-dom` 19.3, `@types/react*` 19, from 18.3; no code changes. `React.FC` stays the component convention.

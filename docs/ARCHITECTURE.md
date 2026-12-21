@@ -61,7 +61,7 @@ flowchart TD
 | :------- | :----------------------------------------------------- | :---------------------------------------------- |
 | UI       | React 19, TypeScript (strict)                          | Components and type-safe domain model           |
 | Styling  | Tailwind CSS 4 (`@tailwindcss/vite`, CSS-first config) | Utility classes, dark mode via the `dark` class |
-| Build    | Vite 6                                                 | Dev server and production bundle                |
+| Build    | Vite 8                                                 | Dev server and production bundle                |
 | Offline  | `vite-plugin-pwa` (Workbox `generateSW`)               | Service worker precaching the app and the PDFs  |
 | Feedback | `react-hot-toast`, `canvas-confetti`, Web Audio API    | Toasts with undo, celebration, procedural sound |
 | Icons    | `lucide-react`                                         | SVG icons                                       |

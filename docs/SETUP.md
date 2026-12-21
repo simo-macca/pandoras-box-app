@@ -26,7 +26,7 @@ How to install, run, test and verify the project locally.
 | Git     | any recent version                           | `git --version` |
 
 > [!NOTE]
-> Vitest 5, jsdom 30, ESLint 10 and lint-staged 17 require Node 22.12+. The minimum is declared in `package.json` (`engines`).
+> Vite 8, Vitest 5, jsdom 30, ESLint 10 and lint-staged 17 require Node 22.12+. The minimum is declared in `package.json` (`engines`).
 
 ---
 
