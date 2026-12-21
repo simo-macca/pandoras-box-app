@@ -1,0 +1,46 @@
+# Weekly pull requests for the packages named in package.json (with their
+# package-lock.json entries) and for the GitHub Actions. Indirect packages in the
+# lockfile only get security updates, which are switched on in the repository
+# settings and don't wait for this schedule.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Small updates arrive together; a package joins the first group it matches.
+      minor-and-patch:
+        update-types: [minor, patch]
+      # Major versions of packages that must move together.
+      react:
+        patterns: [react, react-dom, '@types/react', '@types/react-dom']
+      vite:
+        patterns: [vite, '@vitejs/*', vite-plugin-pwa]
+      vitest:
+        patterns: [vitest, '@vitest/*']
+      eslint:
+        patterns: [eslint, '@eslint/*']
+      tailwindcss:
+        patterns: [tailwindcss, '@tailwindcss/*']
+    ignore:
+      # typescript-eslint 8 supports TypeScript below 6.1.0 only.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+      # The types follow the oldest supported Node.js version (22, see engines).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']

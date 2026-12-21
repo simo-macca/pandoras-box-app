@@ -2,6 +2,15 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Dependabot version updates (user)
+
+- Weekly, for npm and GitHub Actions; only security updates were on before. Minor and patch updates come in one pull request; major versions of React, Vite, Vitest, ESLint and Tailwind CSS are grouped per family, any other major comes alone (Claude).
+- Held back: TypeScript from 6.1.0 (typescript-eslint 8) and major versions of `@types/node` (follows the oldest supported Node.js).
+
+## 2026-12-22: release tag before or after the merge (user)
+
+- The tag may go on the release commit or on the merge commit in `main`; both are fine.
+
 ## 2026-12-22: TypeScript 6.0 (user)
 
 - From 5.9, with no code or configuration changes. Pinned to `~6.0.3`: typescript-eslint 8 supports versions below 6.1.0, so TypeScript 7 waits for it.

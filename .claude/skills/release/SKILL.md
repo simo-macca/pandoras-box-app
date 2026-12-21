@@ -16,5 +16,5 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 6. **Verify**: `npm run validate:full` once.
 7. **Review**: have the `reviewer` agent check the changes.
 8. **Commit**: `git add CHANGELOG.md package.json package-lock.json` (plus any file from step 5), then `git commit -m "chore(release): X.Y.Z"`. The pre-commit hook runs as usual.
-9. **Tag**: `git tag -a vX.Y.Z -m "Release X.Y.Z"`.
-10. **Push**: push the branch and the tag (`git push -u origin chore/release-X.Y.Z` and `git push origin vX.Y.Z`). Merging into `main` happens only when I ask, with the `integrate` skill. Pushing `main` deploys to Netlify.
+9. **Tag**: `git tag -a vX.Y.Z -m "Release X.Y.Z"`, either now on the release commit, or after the merge on the merge commit in `main`. Both are fine; create it only once.
+10. **Push**: push the branch (`git push -u origin chore/release-X.Y.Z`), and the tag once it exists (`git push origin vX.Y.Z`). Merging into `main` happens only when I ask, with the `integrate` skill. Pushing `main` deploys to Netlify.
