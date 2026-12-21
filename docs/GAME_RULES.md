@@ -193,5 +193,5 @@ Source: [rulefactory.ch/en/rules](https://rulefactory.ch/en/rules/). Rulefactory
 ## Related Documentation
 
 - [Features & Player Guide](FEATURES.md)
-- [Architecture — domain logic](ARCHITECTURE.md#domain-logic-scoringts-statsts)
+- [Architecture — domain logic](ARCHITECTURE.md#domain-logic-scoringts-statsts-eventsts)
 - [Contributing](CONTRIBUTING.md)

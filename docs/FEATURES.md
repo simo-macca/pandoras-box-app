@@ -47,9 +47,10 @@ What the app does and how to use it at the table.
 ### 1. Leaderboard & Danger Zone
 
 - Players are ranked by total score; the **lowest score leads**.
-- Each player card shows the total, the points left before the limit, rounds won and a progress bar.
+- Each player card shows the total, the points left before the limit and a progress bar.
 - **Danger zone** (house rule): players at **80 %** of the limit or more are highlighted; the marker on each progress bar shows that threshold.
-- Summary cards show the current leader, the game limit and how many players are in the danger zone.
+- Summary cards show the current leader, the game limit and how many players are in the danger zone. On phones the danger zone has its own full-width row.
+- Each player card has a rank pill; the leader also has a crown.
 
 ### 2. Round Calculator
 
@@ -71,9 +72,10 @@ Opened with **Score Round**. The total updates live as you enter cards.
 ### 3. Round History, Editing & Undo
 
 - Every round and event appears in the match history with winners, events and all the rule cards that were active.
+- Each round's stripe takes the winner's colour, split into one segment per winner when several players win.
 - **Edit** a past round to reopen the calculator with that round's data.
 - **Delete** any entry (with an inline confirmation) or **undo** the most recent one.
-- After every action an **Undo** toast is shown for 5 seconds.
+- An **Undo** toast is shown for 5 seconds after adding, editing or deleting a round, Identity Theft, Seppuku, setup changes and a data reset. **Play again** and importing a backup have no undo toast.
 
 ### 4. Identity Theft
 
@@ -100,7 +102,7 @@ When the _Seppuku_ event (Troublemaker, by D'Sinead Conception) is revealed and 
 ### 6. Pandora's Box Rule Card Drawer
 
 - **Draw Random Rule Card** shuffles with an animation and a sound effect.
-- Activate the drawn card to pin it above the scoreboard. **Several rule cards can be active at once** (the rulebook allows one or more per round); _Draw_ only picks from cards that are not active yet, and _Clear all_ removes them. The active cards are saved with each round.
+- Activate the drawn card to pin it above the scoreboard. **Several rule cards can be active at once** (the rulebook allows one or more per round); _Draw_ only picks from cards that are not active yet, and _Clear all_ removes them. A card can be activated only after the random draw has finished shuffling, and long descriptions fold behind **See more**. The active cards are saved with each round.
 - Browse all **15 official rule cards** with Rulefactory's wording in all four languages.
 - **Double Special** is scored automatically: while it is active, the calculator doubles every special card and shows a notice.
 
@@ -112,6 +114,7 @@ When the _Seppuku_ event (Troublemaker, by D'Sinead Conception) is revealed and 
   - **44 event cards**, tagged by add-on (base, Troublemaker, Supercharge, Pandora's Box) and by scope (whole table vs. targeted players);
   - **12 Supercharge power cards** with their official **1ST / 2ND** timing;
   - **15 rule cards**.
+- Long card descriptions fold behind **See more**.
 - All content is available in **English, German, Italian and French**. Card names stay in English in every language, exactly as on the printed cards.
 
 ### 8. Match Setup & Player Management
@@ -126,7 +129,7 @@ When the _Seppuku_ event (Troublemaker, by D'Sinead Conception) is revealed and 
 ### 9. End of the Match
 
 - Triggered automatically when a player **exceeds** the limit (or the round limit is reached).
-- Confetti, a fanfare and the final ranking with totals and rounds won.
+- Confetti, a fanfare and the final ranking with totals.
 - **Play again** keeps the players and clears the scores; **Continue** lets you keep playing and end the match later.
 
 ### 10. Sound, Haptics, Theme & Language
@@ -136,7 +139,10 @@ When the _Seppuku_ event (Troublemaker, by D'Sinead Conception) is revealed and 
 - Sound and haptics can be switched off independently in **Settings**.
 - **Light**, **dark** or **system** theme, applied before the first paint (no flash).
 - Interface language: English, German, Italian or French.
+- One design for every screen size: a bottom tab bar on phones and tablets, header tabs on desktop; dialogs are bottom sheets on phones and centred from tablet size up.
 - Dialogs close with **Esc**; buttons carry accessible labels.
+- Info boxes preview on hover and stay open after a click; a back-to-top button appears on long pages.
+- A GitHub link in the header and footer leads to the repository for issues, ideas and contributions.
 
 ### 11. Offline Use, Persistence, Backup & Restore
 

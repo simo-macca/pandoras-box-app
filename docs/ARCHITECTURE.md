@@ -66,9 +66,9 @@ flowchart TD
 | Feedback | `react-hot-toast`, `canvas-confetti`, Web Audio API    | Toasts with undo, celebration, procedural sound |
 | Icons    | `lucide-react`                                         | SVG icons                                       |
 | Testing  | Vitest, React Testing Library, jest-dom, jsdom         | Unit, hook and component tests                  |
-| Quality  | ESLint, Prettier, Husky, lint-staged, GitHub Actions   | Static checks locally and in CI                 |
+| Quality  | ESLint, Prettier, markdownlint, Husky, lint-staged, CI | Static checks locally and in CI                 |
 
-Exact versions are pinned in [`package.json`](../package.json) and `package-lock.json`.
+Version ranges are in [`package.json`](../package.json); `package-lock.json` pins the exact versions.
 
 ---
 
@@ -93,11 +93,14 @@ pandoras-box-app/
 │   ├── components/
 │   │   ├── card-dictionary/        # Rules tab: CardDictionary, CategoryFilter,
 │   │   │                           # RulesGuide (+ GuideSection), OfficialPdfBanner,
+│   │   │                           # DictionarySectionHeader,
 │   │   │                           # Special/Event/Power/RuleCards sections
-│   │   ├── common/                 # AppLogo, HelpTooltip, RichText
+│   │   ├── common/                 # Modal, Switch, ExpandableText, HelpTooltip,
+│   │   │                           # RichText, AppLogo, GitHubIcon
 │   │   ├── events/                 # SeppukuModal, SeppukuPlayerChoice
 │   │   ├── layout/                 # Navbar, TabNavigation, Footer, ThemeToggle,
-│   │   │   │                       # LanguageSelector, SettingsModal, AppToaster
+│   │   │   │                       # LanguageSelector, SettingsModal, AppToaster,
+│   │   │   │                       # BackToTopButton
 │   │   │   └── settings/           # General, Backup and Legal settings sections
 │   │   ├── rule-cards/             # RuleCardDrawer, RuleCardSpotlight, RuleCardTile,
 │   │   │                           # ActiveRuleCardBanner
@@ -113,6 +116,7 @@ pandoras-box-app/
 │   │   ├── cards/                  # Special cards: coloured, open-wish, unique
 │   │   ├── events/                 # Event cards per expansion
 │   │   ├── translations/           # UI strings: types.ts + en, de, it, fr
+│   │   ├── appInfo.ts              # App version and repository URL
 │   │   ├── powerCards.ts           # Supercharge power cards (1ST / 2ND)
 │   │   ├── ruleCards.ts            # Pandora's Box rule cards
 │   │   ├── rulebookLinks.ts        # Rulebook PDF URLs per language
@@ -240,7 +244,7 @@ Netlify serves `sw.js` with `Cache-Control: no-cache` so updates are picked up p
 ## UI Layer
 
 - Components are typed `React.FC<Props>` with a props interface at the top of the file.
-- Styling uses Tailwind utilities plus a small set of component classes defined in `src/index.css` (`card`, `btn` + `btn-primary` / `btn-secondary` / …, `segmented`, `option`, `input`, `modal-*`, `callout-*`, `progress-*`). Dialogs render through `components/common/Modal`. Dark mode uses the `dark` class on `<html>`, set by an inline script in `index.html` before first paint and kept in sync by `useTheme`.
+- Styling uses Tailwind utilities plus a small set of component classes defined in `src/index.css` (`card`, `btn` + `btn-primary` / `btn-secondary` / `btn-ghost` / `btn-magic` / …, `segmented`, `option`, `input`, `modal-*`, `callout-*`, `progress-*`, `eyebrow`, `section-title`) and design tokens (brand-tinted neutrals, radii, shadows). Reuse them before writing long utility strings. Dialogs render through `components/common/Modal`. Dark mode uses the `dark` class on `<html>`, set by an inline script in `index.html` before first paint and kept in sync by `useTheme`.
 - Dialogs are controlled (`isOpen`, `onClose`), expose `role="dialog"` and `aria-modal`, and close on Esc.
 - Asset URLs use `import.meta.env.BASE_URL`, so the app works at a domain root (Netlify) or under a sub-path (GitHub Pages).
 - Animations respect `prefers-reduced-motion`.
@@ -264,7 +268,7 @@ Netlify serves `sw.js` with `Cache-Control: no-cache` so updates are picked up p
 ## Testing
 
 - **Unit** — `src/utils/__tests__/`: scoring (including Doomsday adjustment and Time Bomb rules), stats, storage and sanitisation, i18n, colours.
-- **Data integrity** — `src/data/__tests__/gameData.test.ts`: card counts, point values, translations in all languages, power-card timings per rulebook.
+- **Data integrity** — `src/data/__tests__/`: card counts, point values, translations in all languages, power-card timings per rulebook (`gameData.test.ts`) and the official English card names (`officialNames.test.ts`).
 - **Hooks** — `src/hooks/__tests__/`: game engine (rounds, events, late joiners, game-over rule, import validation), modals, theme, modal accessibility.
 - **Components** — `src/components/**/__tests__/`: setup, score limits, calculator (multiple winners, unique-card cap), modifiers, leaderboard, history, Seppuku, rule-card drawer (several active cards), dictionary.
 

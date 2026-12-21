@@ -33,7 +33,7 @@ dist/
 └── site.webmanifest, icons, og-image.*
 ```
 
-Brand assets in `public/` are drawn as SVG and exported to PNG: `favicon.svg` → `favicon-32x32.png`, `icon-192.png`, `icon-512.png`; `icon.svg` (full-bleed, safe-zone artwork) → `apple-touch-icon.png` (180 px), `icon-maskable-512.png`; `og-image.svg` → `og-image.png` (1200 × 630). After editing an SVG, re-export its PNGs with any SVG renderer (e.g. `@resvg/resvg-js`, Inkscape or `rsvg-convert`).
+The brand assets in `public/` (a hand of Frantic-coloured cards fanning out of Pandora's box) are drawn as SVG and exported to PNG: `favicon.svg` → `favicon-32x32.png`, `icon-192.png`, `icon-512.png`; `icon.svg` (full-bleed, safe-zone artwork) → `apple-touch-icon.png` (180 px), `icon-maskable-512.png`; `og-image.svg` → `og-image.png` (1200 × 630). After editing an SVG, re-export its PNGs with any SVG renderer (e.g. `@resvg/resvg-js`, Inkscape or `rsvg-convert`).
 
 Build-time variables (see [SETUP.md](SETUP.md#environment-variables)):
 
@@ -169,7 +169,7 @@ Connect the repository in Netlify; every push to `main` deploys to production an
 
 1. `npm run validate:full` passes locally; CI is green.
 2. `npm run preview`: smoke-test scoring, an event, export/import, and offline reload.
-3. Bump `version` in `package.json` and tag the release (`git tag v1.x.y`).
+3. Rename `[Unreleased]` in `CHANGELOG.md` to the new version with its date, bump the version with `npm version X.Y.Z --no-git-tag-version`, commit as `chore(release): X.Y.Z` and add an annotated tag (`git tag -a vX.Y.Z -m "Release X.Y.Z"`).
 4. After deploying, check the social preview with a link-preview tool and run a Lighthouse audit (PWA, accessibility, performance).
 
 ---

@@ -2,6 +2,11 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-21: README as a short front page (docs-refresh skill)
+
+- `README.md` holds what the app does, a quick start, the main commands and the docs index; feature details, the full script list and the project structure live only in `docs/`. The rule is in `.claude/rules/docs.md`.
+- `personal/` is git-ignored (user) and holds the TypeScript practice guide.
+
 ## 2026-12-21: one npm task for all CI checks (user)
 
 - `npm run validate:full` (`validate`, then `build`) is the single check step in `.github/workflows/ci.yml`; CI no longer keeps its own list; it lives in `package.json`. Trade-off accepted: CI shows one step, and the failing script is found in its log.
