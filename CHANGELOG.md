@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - `README.md` is a short front page; details that were only there moved to `docs/`. Fixed a broken link and outdated file lists, import rule and release steps in `docs/`.
 - `.gitignore` ignores `personal/` (personal notes and guides).
 
+### Fixed
+
+- Development dependencies: `npm audit fix` clears three advisories in `cross-spawn` (one critical, two high), a moderate one in `terser` and a low one in `minimatch`. The app's own dependencies had none. Four low-severity findings remain (`katex`, through `markdownlint-cli2`).
+
 ## [1.3.0] – 2026-11-16
 
 ### Changed
