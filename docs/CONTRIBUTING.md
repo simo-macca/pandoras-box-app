@@ -28,7 +28,7 @@ Thank you for helping improve the app! This guide covers the workflow, coding st
    git checkout -b feat/short-description
    ```
 2. **Develop** with tests for every behaviour change.
-3. **Verify** with `npm run validate` (and `npm run build` for build-related changes).
+3. **Verify** with `npm run validate:full`, the same command CI runs.
 4. **Commit** using [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(scoring): …`, `feat(events): …`, `docs: …`.
 5. **Open a pull request** against `main` describing the problem, the change and how you tested it. CI must be green.
 
@@ -126,11 +126,10 @@ The end-of-game condition is `isOverScoreLimit()` in [`stats.ts`](../src/utils/s
 ## Before You Open a Pull Request
 
 ```bash
-npm run validate   # type-check, lint, format check, tests
-npm run build      # if you touched config, assets or dependencies
+npm run validate:full   # type-check, lint, Markdown lint, format check, tests, build
 ```
 
-The pre-commit hook runs lint-staged, the type-check and the tests automatically; CI repeats everything and builds the app.
+The pre-commit hook runs lint-staged, the type-check and the tests automatically; CI runs `npm run validate:full`.
 
 ---
 

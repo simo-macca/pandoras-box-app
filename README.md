@@ -72,7 +72,7 @@ git clone https://github.com/simo-macca/pandoras-box-app.git
 cd pandoras-box-app
 npm ci
 npm run dev        # http://localhost:5173
-npm run validate   # type-check + lint + format check + tests
+npm run validate   # type-check + lint + Markdown lint + format check + tests
 ```
 
 See [Setup & Local Development](docs/SETUP.md) for details.
@@ -145,20 +145,22 @@ Each folder keeps its tests in `__tests__/`. The full map, with the state engine
 
 ## Scripts
 
-| Command                | Action                                                    |
-| :--------------------- | :-------------------------------------------------------- |
-| `npm run dev`          | Start the Vite dev server with hot reload.                |
-| `npm run build`        | Type-check and build the production bundle into `dist/`.  |
-| `npm run preview`      | Serve the production build locally.                       |
-| `npm run test`         | Run the test suite once.                                  |
-| `npm run test:watch`   | Run the test suite in watch mode.                         |
-| `npm run lint`         | Lint the codebase with ESLint.                            |
-| `npm run lint:md`      | Lint Markdown files with markdownlint.                    |
-| `npm run type-check`   | Type-check with `tsc --noEmit`.                           |
-| `npm run format`       | Format all files with Prettier (sorts Tailwind classes).  |
-| `npm run format:check` | Check formatting without writing.                         |
-| `npm run format:md`    | Format and autofix Markdown files.                        |
-| `npm run validate`     | Run type-check, lint, Markdown lint, format check, tests. |
+| Command                 | Action                                                    |
+| :---------------------- | :-------------------------------------------------------- |
+| `npm run dev`           | Start the Vite dev server with hot reload.                |
+| `npm run build`         | Type-check and build the production bundle into `dist/`.  |
+| `npm run preview`       | Serve the production build locally.                       |
+| `npm run test`          | Run the test suite once.                                  |
+| `npm run test:watch`    | Run the test suite in watch mode.                         |
+| `npm run lint`          | Lint the codebase with ESLint.                            |
+| `npm run lint:md`       | Lint Markdown files with markdownlint.                    |
+| `npm run type-check`    | Type-check with `tsc --noEmit`.                           |
+| `npm run format`        | Format all files with Prettier (sorts Tailwind classes).  |
+| `npm run format:check`  | Check formatting without writing.                         |
+| `npm run format:md`     | Format and autofix Markdown files.                        |
+| `npm run validate`      | Run type-check, lint, Markdown lint, format check, tests. |
+| `npm run validate:full` | Run `validate`, then the production build (same as CI).   |
+| `npm run fix`           | Run every auto-fixer: ESLint, markdownlint, Prettier.     |
 
 ---
 

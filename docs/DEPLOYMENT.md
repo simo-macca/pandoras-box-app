@@ -167,7 +167,7 @@ Connect the repository in Netlify; every push to `main` deploys to production an
 
 ## Release Checklist
 
-1. `npm run validate` and `npm run build` pass locally; CI is green.
+1. `npm run validate:full` passes locally; CI is green.
 2. `npm run preview`: smoke-test scoring, an event, export/import, and offline reload.
 3. Bump `version` in `package.json` and tag the release (`git tag v1.x.y`).
 4. After deploying, check the social preview with a link-preview tool and run a Lighthouse audit (PWA, accessibility, performance).

@@ -13,7 +13,7 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 3. **Branch**: `git switch -c chore/release-X.Y.Z` (if not already on a release branch).
 4. **CHANGELOG**: rename `## [Unreleased]` to `## [X.Y.Z] – YYYY-MM-DD` (today's date, en dash as in earlier entries). Don't add a new empty `[Unreleased]` section. Don't touch older entries.
 5. **Version**: `npm version X.Y.Z --no-git-tag-version` (updates `package.json` and `package-lock.json`). Then search the repo (excluding `node_modules`, `dist`, `package-lock.json`) for the old version string and report any other places that mention it; change them only if they describe the current version.
-6. **Verify**: `npm run build`, then `npm run test` once.
+6. **Verify**: `npm run validate:full` once.
 7. **Review**: have the `reviewer` agent check the changes.
 8. **Commit**: `git add CHANGELOG.md package.json package-lock.json` (plus any file from step 5), then `git commit -m "chore(release): X.Y.Z"`. The pre-commit hook runs as usual.
 9. **Tag**: `git tag -a vX.Y.Z -m "Release X.Y.Z"`.

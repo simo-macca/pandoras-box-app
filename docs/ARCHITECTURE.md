@@ -78,7 +78,7 @@ Exact versions are pinned in [`package.json`](../package.json) and `package-lock
 pandoras-box-app/
 ├── .github/
 │   ├── CODEOWNERS                  # Default reviewers
-│   └── workflows/ci.yml            # CI: type-check, lint, format, test, build
+│   └── workflows/ci.yml            # CI: npm run validate:full
 ├── .husky/pre-commit               # lint-staged + type-check + tests
 ├── docs/                           # Project documentation
 ├── public/

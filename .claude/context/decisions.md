@@ -2,6 +2,12 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-21: one npm task for all CI checks (user)
+
+- `npm run validate:full` (`validate`, then `build`) is the single check step in `.github/workflows/ci.yml`; CI no longer keeps its own list; it lives in `package.json`. Trade-off accepted: CI shows one step, and the failing script is found in its log.
+- `npm run fix` runs ESLint, markdownlint and Prettier in write mode; same restrictions as the other formatters.
+- `.claude/launch.json` also has a `preview` configuration (port 4173); it serves `dist/`, so run `npm run build` first.
+
 ## 2026-11-25: Release skill
 
 - Release steps captured in `.claude/skills/release/SKILL.md` (manual `/release` only), following the existing `chore(release): X.Y.Z` + annotated `vX.Y.Z` tag pattern.

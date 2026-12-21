@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Agent test rule: tests import the module under test via the `@/` alias as well.
 - `.gitignore` ignores the personal Claude Code files (`.claude/settings.local.json`, `CLAUDE.local.md`).
 - Agent release workflow as a Claude Code skill (`.claude/skills/release/SKILL.md`): CHANGELOG version section, `package.json` bump, `chore(release)` commit and `vX.Y.Z` tag.
+- New scripts `npm run validate:full` (all checks plus the build) and `npm run fix` (all auto-fixers); CI runs `validate:full` as one step instead of its own list of checks.
 
 ## [1.3.0] – 2026-11-16
 
