@@ -2,6 +2,10 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Node.js minimum follows jsdom (user)
+
+- `engines` is `^22.22.2 || ^24.15.0 || >=26.0.0`, the range jsdom 31 supports; the old `>=22.12` was too low for jsdom and lint-staged (22.22.1). CI, Netlify and `.nvmrc` stay on Node 24.
+
 ## 2026-12-22: Dependabot version updates (user)
 
 - Weekly, for npm and GitHub Actions; only security updates were on before. Minor and patch updates come in one pull request; major versions of React, Vite, Vitest, ESLint and Tailwind CSS are grouped per family, any other major comes alone (Claude).

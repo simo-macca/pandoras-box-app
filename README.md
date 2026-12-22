@@ -43,7 +43,7 @@ Every feature, with a walkthrough: [Features & Player Guide](docs/FEATURES.md). 
 
 ## Development
 
-Requires **Node.js 22.12 or later**; Node 24 LTS is recommended and used by CI and Netlify (`.nvmrc`).
+Requires **Node.js 22.22.2+, 24.15+ or 26+**; Node 24 LTS is recommended and used by CI and Netlify (`.nvmrc`).
 
 ```bash
 git clone https://github.com/simo-macca/pandoras-box-app.git

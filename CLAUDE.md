@@ -10,7 +10,7 @@ Offline score-keeper PWA for the card game Frantic / Pandora's Box (Rulefactory)
 ## Stack & Scripts
 
 - Versions and the full script list: see `package.json`.
-- Node.js ≥ 22.12 (Node 24 LTS in CI, Netlify and `.nvmrc`).
+- Node.js 22.22.2+, 24.15+ or 26+ (`engines`; Node 24 LTS in CI, Netlify and `.nvmrc`).
 - Tailwind CSS 4 uses the CSS-first config in `src/index.css`; there is no JS config.
 - Key scripts:
   - `npm run build`: `tsc -b && vite build`

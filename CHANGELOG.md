@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Dependabot opens weekly pull requests for npm packages and GitHub Actions (`.github/dependabot.yml`).
 - Agent release workflow: the tag can be created before or after the merge into `main`.
+- Dependencies: jsdom 31, `@testing-library/jest-dom` 8 and minor or patch updates of eight more packages, including lucide-react (the vibration icon has slightly rounder corners).
+- Minimum Node.js version raised from 22.12 to 22.22.2 (24.15 on Node 24), as jsdom requires. CI and Netlify stay on Node 24.
 
 ## [1.4.0] – 2026-12-22
 
