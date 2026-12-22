@@ -19,14 +19,14 @@ How to install, run, test and verify the project locally.
 
 ## Prerequisites
 
-| Tool    | Version                                      | Check           |
-| :------ | :------------------------------------------- | :-------------- |
-| Node.js | **22.12 or later** (Node 24 LTS recommended) | `node -v`       |
-| npm     | 10 or later (bundled with Node)              | `npm -v`        |
-| Git     | any recent version                           | `git --version` |
+| Tool    | Version                                               | Check           |
+| :------ | :---------------------------------------------------- | :-------------- |
+| Node.js | **22.22.2+, 24.15+ or 26+** (Node 24 LTS recommended) | `node -v`       |
+| npm     | 10 or later (bundled with Node)                       | `npm -v`        |
+| Git     | any recent version                                    | `git --version` |
 
 > [!NOTE]
-> Vite 8, Vitest 5, jsdom 30, ESLint 10 and lint-staged 17 require Node 22.12+. The minimum is declared in `package.json` (`engines`).
+> jsdom 31 sets this minimum: it supports Node 22.22.2+, 24.15+ and 26+, but not 23 or 25. The same range is declared in `package.json` (`engines`).
 
 ---
 
