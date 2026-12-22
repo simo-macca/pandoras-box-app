@@ -67,6 +67,8 @@ Check theme switching, the rulebook links, installation (_Install app_ in Chrome
 
 Connect the repository in Netlify; every push to `main` deploys to production and pull requests get deploy previews. No further configuration is needed — Netlify's `URL` is used for the Open Graph tags.
 
+If a preview fails with `git ref pull/<number>/head does not exist`, Netlify started before GitHub had published the new pull request. The failure is not caused by the code: retry the deploy in Netlify or push another commit.
+
 [//]: # '---'
 [//]: #
 [//]: # '## GitHub Pages'
@@ -170,7 +172,7 @@ Connect the repository in Netlify; every push to `main` deploys to production an
 
 1. `npm run validate:full` passes locally; CI is green.
 2. `npm run preview`: smoke-test scoring, an event, export/import, and offline reload.
-3. Rename `[Unreleased]` in `CHANGELOG.md` to the new version with its date, bump the version with `npm version X.Y.Z --no-git-tag-version`, commit as `chore(release): X.Y.Z` and add an annotated tag (`git tag -a vX.Y.Z -m "Release X.Y.Z"`) (on the release commit, or on the merge commit in `main` after the merge).
+3. Rename `[Unreleased]` in `CHANGELOG.md` to the new version with its date, bump the version with `npm version X.Y.Z --no-git-tag-version`, commit as `chore(release): X.Y.Z` and add an annotated tag with `git tag -a vX.Y.Z -m "Release X.Y.Z"`, either on the release commit or, after the merge, on the merge commit in `main`.
 4. After deploying, check the social preview with a link-preview tool and run a Lighthouse audit (PWA, accessibility, performance).
 
 ---
