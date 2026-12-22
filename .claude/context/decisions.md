@@ -2,11 +2,17 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-22: Dependabot runs monthly, not weekly (user)
+
+- `interval: monthly` for npm and GitHub Actions (first day of the month); reason not given. Replaces the weekly rhythm of [Dependabot version updates](#2026-12-22-dependabot-version-updates-user); the groups and held-back versions stay. Security updates still come at once.
+
 ## 2026-12-22: Node.js minimum follows jsdom (user)
 
 - `engines` is `^22.22.2 || ^24.15.0 || >=26.0.0`, the range jsdom 31 supports; the old `>=22.12` was too low for jsdom and lint-staged (22.22.1). CI, Netlify and `.nvmrc` stay on Node 24.
 
 ## 2026-12-22: Dependabot version updates (user)
+
+_Weekly rhythm replaced on 2026-12-22 by [Dependabot runs monthly, not weekly](#2026-12-22-dependabot-runs-monthly-not-weekly-user)._
 
 - Weekly, for npm and GitHub Actions; only security updates were on before. Minor and patch updates come in one pull request; major versions of React, Vite, Vitest, ESLint and Tailwind CSS are grouped per family, any other major comes alone (Claude).
 - Held back: TypeScript from 6.1.0 (typescript-eslint 8) and major versions of `@types/node` (follows the oldest supported Node.js).

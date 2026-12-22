@@ -78,7 +78,7 @@ Version ranges are in [`package.json`](../package.json); `package-lock.json` pin
 pandoras-box-app/
 ├── .github/
 │   ├── CODEOWNERS                  # Default reviewers
-│   ├── dependabot.yml              # Weekly dependency update pull requests
+│   ├── dependabot.yml              # Monthly dependency update pull requests
 │   └── workflows/ci.yml            # CI: npm run validate:full
 ├── .husky/pre-commit               # lint-staged + type-check + tests
 ├── docs/                           # Project documentation

@@ -1,4 +1,4 @@
-# Weekly pull requests for the packages named in package.json (with their
+# Monthly pull requests for the packages named in package.json (with their
 # package-lock.json entries) and for the GitHub Actions. Indirect packages in the
 # lockfile only get security updates, which are switched on in the repository
 # settings and don't wait for this schedule.
@@ -7,7 +7,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: chore
       include: scope
@@ -37,7 +37,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: chore
       include: scope
