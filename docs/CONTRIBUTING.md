@@ -131,7 +131,7 @@ npm run validate:full   # type-check, lint, Markdown lint, format check, tests, 
 
 The pre-commit hook runs lint-staged, the type-check and the tests automatically; CI runs `npm run validate:full`.
 
-Dependabot ([`.github/dependabot.yml`](../.github/dependabot.yml)) opens monthly pull requests for the packages in `package.json` and the GitHub Actions: minor and patch updates together, major versions separately, one pull request per package family. The maintainer merges one when its CI passes, after reading the migration guide for a major version. Indirect packages in `package-lock.json` only get security updates; `npm update` refreshes them by hand.
+Dependabot ([`.github/dependabot.yml`](../.github/dependabot.yml)) opens monthly pull requests for the packages in `package.json` and the GitHub Actions: minor and patch updates together, major versions separately, one pull request per package family. The maintainer merges one when its CI passes, after reading the migration guide for a major version. Indirect packages in `package-lock.json` only get security updates; `npm update` refreshes them by hand. The `overrides` in `package.json` force a fixed version of an indirect package that its parent package does not accept yet; raise or remove them by hand.
 
 ---
 

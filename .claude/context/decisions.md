@@ -2,6 +2,11 @@
 
 Newest first. One entry per significant change or decision.
 
+## 2026-12-31: npm overrides for the glob and katex alerts (Claude)
+
+- The user asked to settle every open Dependabot alert. `overrides` in `package.json` now give `workbox-build` `glob` `^15.0.20` (was `^14.0.6`, four alerts) and `micromark-extension-math` `katex` `^0.18.2` (was 0.16.47, one alert). Both are development tools only.
+- The parent packages, at their latest versions, still ask for `glob` `^11.0.1` and `katex` `^0.16.0`; npm's own suggestion was to downgrade `vite-plugin-pwa` and `markdownlint-cli2`. Remove an override once its parent package accepts a fixed version.
+
 ## 2026-12-22: Dependabot runs monthly, not weekly (user)
 
 - `interval: monthly` for npm and GitHub Actions (first day of the month); reason not given. Replaces the weekly rhythm of [Dependabot version updates](#2026-12-22-dependabot-version-updates-user); the groups and held-back versions stay. Security updates still come at once.

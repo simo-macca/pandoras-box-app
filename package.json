@@ -74,8 +74,11 @@
     "fsevents": true
   },
   "overrides": {
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
+    },
     "workbox-build": {
-      "glob": "^14.0.6"
+      "glob": "^15.0.20"
     }
   }
 }
