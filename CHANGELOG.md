@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - Dependencies: jsdom 31, `@testing-library/jest-dom` 8 and minor or patch updates of eight more packages, including lucide-react (the vibration icon has slightly rounder corners).
 - Minimum Node.js version raised from 22.12 to 22.22.2 (24.15 on Node 24), as jsdom requires. CI and Netlify stay on Node 24.
 
+### Security
+
+- Development dependencies: `minimatch` 11.0.31, and npm `overrides` entries for `glob` 15 (`workbox-build`) and `katex` 0.18 (`micromark-extension-math`), clear six Dependabot alerts (four medium, two low). The app's own dependencies had none.
+
 ## [1.4.0] – 2026-12-22
 
 ### Changed
